@@ -1,0 +1,4 @@
+@import url("/css/ui.css");
+
+/* Compatibility entrypoint for legacy/auth pages.
+   Shared product UI now lives in /css/ui.css. */

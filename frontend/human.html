@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Пациенты</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+  <link rel="stylesheet" href="/css/ui.css">
+  <link rel="stylesheet" href="/css/human.css">
+
+  <script src="/js/vendor-fallbacks.js"></script>
+</head>
+
+<body class="patients-page" data-required-role="admin" data-sidebar-role="admin">
+<div class="layout">
+
+  <aside class="sidebar"></aside>
+
+  <main class="main page active" id="pageContent">
+    <header class="topbar">
+      <div class="top-right">
+        <div class="user">
+          <img src="/avatar.svg" alt="">
+          <div class="user-info">
+            <b id="userName">Администратор</b>
+            <span id="userEmail"></span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="page-header">
+      <div>
+        <h1>Пациенты</h1>
+        <p>Все зарегистрированные пациенты клиники</p>
+      </div>
+      <button id="addPatientBtn" class="btn btn-primary" type="button">
+        <i data-lucide="user-plus"></i>
+        Добавить пациента
+      </button>
+    </section>
+
+    <section class="filters" id="filters">
+      <div class="search">
+        <i data-lucide="search"></i>
+        <input id="search" placeholder="Имя, фамилия, email, телефон или диагноз">
+      </div>
+
+      <select id="statusFilter">
+        <option value="all">Все статусы</option>
+        <option value="active">Активен</option>
+        <option value="inactive">Неактивен</option>
+      </select>
+
+      <div class="filter-actions">
+        <button id="applyPatientFilters" class="btn btn-primary" type="button">
+          <i data-lucide="filter"></i>
+          Применить
+        </button>
+        <button id="resetPatientFilters" class="btn btn-secondary" type="button">
+          <i data-lucide="rotate-ccw"></i>
+          Сбросить
+        </button>
+      </div>
+
+      <div id="patientFilterChips" class="filter-chips" aria-live="polite"></div>
+    </section>
+
+    <section class="table">
+      <div class="table-header">
+        <div><button class="sort-btn" type="button" data-sort="name">Пациент <span data-sort-icon>↕</span></button></div>
+        <div><button class="sort-btn" type="button" data-sort="email">Email <span data-sort-icon>↕</span></button></div>
+        <div><button class="sort-btn" type="button" data-sort="age">Возраст <span data-sort-icon>↕</span></button></div>
+        <div><button class="sort-btn" type="button" data-sort="id">ID <span data-sort-icon>↕</span></button></div>
+        <div><button class="sort-btn" type="button" data-sort="status">Статус <span data-sort-icon>↕</span></button></div>
+        <div>Действия</div>
+      </div>
+
+      <div id="patientsList" class="table-body"></div>
+
+      <div id="emptyState" class="empty-state is-hidden">
+        <i data-lucide="user-x"></i>
+        <h3>Нет пациентов</h3>
+        <p>Здесь появится информация после добавления.</p>
+      </div>
+    </section>
+  </main>
+
+</div>
+
+<script src="/js/authGuard.js"></script>
+<script src="/js/app-settings.js"></script>
+<script src="/js/theme.js"></script>
+<script src="/js/app-layout.js"></script>
+<script src="/js/ui-helpers.js"></script>
+<script src="/js/data-tools.js"></script>
+<script src="/js/human.js"></script>
+</body>
+</html>

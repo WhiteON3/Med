@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Моя медицинская карта</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/ui.css">
+  <link rel="stylesheet" href="/css/medical-card.css">
+  <script src="/js/vendor-fallbacks.js"></script>
+</head>
+<body class="patient-medical-card-page" data-required-role="patient" data-sidebar-role="patient">
+  <div class="layout">
+    <aside class="sidebar"></aside>
+
+    <main class="content">
+      <header class="page-top">
+        <div class="page-title">
+          <h1>Моя медицинская карта</h1>
+          <p>История посещений, жалобы, диагнозы, назначения, рекомендации и прикреплённые анализы.</p>
+        </div>
+        <div class="user-pill">
+          <span class="user-avatar" id="userInitials">П</span>
+          <div>
+            <b id="userName">Пациент</b>
+            <span id="userEmail"></span>
+          </div>
+        </div>
+      </header>
+
+      <section class="card medical-card-page-panel">
+        <div id="patientMedicalCard" class="medical-card-shell">
+          <div class="loading">Загрузка медицинской карты...</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/js/authGuard.js"></script>
+  <script src="/js/app-settings.js"></script>
+  <script src="/js/theme.js"></script>
+  <script src="/js/app-layout.js"></script>
+  <script src="/js/ui-helpers.js"></script>
+  <script src="/js/medical-card-widget.js"></script>
+  <script src="/js/patient-medical-card.js"></script>
+</body>
+</html>

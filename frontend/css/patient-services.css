@@ -1,0 +1,797 @@
+.patient-services-toolbar {
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) minmax(170px, 220px) minmax(170px, 210px) minmax(140px, 170px);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.service-search,
+.service-filter,
+.patient-services-meta > div,
+.patient-service-card,
+.patient-services-empty,
+.patient-service-drawer,
+.patient-booking-modal,
+.patient-service-toast {
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  background: rgba(255, 255, 255, 0.56);
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.76);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  backdrop-filter: blur(22px) saturate(180%);
+}
+
+.service-search {
+  display: flex;
+  align-items: center;
+  min-height: 54px;
+  gap: 10px;
+  padding: 0 16px;
+  border-radius: 18px;
+}
+
+.service-search svg {
+  width: 18px;
+  height: 18px;
+  color: #64748b;
+}
+
+.service-search input {
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #0f172a;
+  font-size: 14px;
+}
+
+.service-filter {
+  display: grid;
+  min-height: 54px;
+  gap: 3px;
+  padding: 8px 12px;
+  border-radius: 18px;
+}
+
+.service-filter span {
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.service-filter select {
+  width: 100%;
+  min-height: 26px;
+  padding: 0 24px 0 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #0f172a;
+  font-weight: 750;
+}
+
+.patient-services-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.patient-services-meta > div {
+  min-height: 78px;
+  padding: 16px;
+  border-radius: 18px;
+}
+
+.patient-services-meta span {
+  display: block;
+  margin-bottom: 5px;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.patient-services-meta b {
+  display: block;
+  overflow: hidden;
+  color: #0f172a;
+  font-size: 24px;
+  line-height: 1.12;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.patient-services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.patient-service-card {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 300px;
+  padding: 18px;
+  border-radius: 20px;
+  overflow: hidden;
+  transition: transform 0.25s var(--app-ease, ease), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.patient-service-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(34, 197, 94, 0.24);
+  box-shadow: 0 22px 52px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.82);
+}
+
+.service-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+
+.service-card-title {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  align-items: center;
+  min-width: 0;
+  gap: 11px;
+}
+
+.service-card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  color: #0f766e;
+  background: rgba(20, 184, 166, 0.14);
+}
+
+.service-card-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.service-card-title h2 {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: #0f172a;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.service-category-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 150px;
+  min-height: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+  color: #2563eb;
+  background: rgba(37, 99, 235, 0.11);
+  font-size: 12px;
+  font-weight: 800;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.service-card-body {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.service-card-description {
+  min-height: 66px;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: #475569;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.service-card-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.service-card-fact {
+  min-width: 0;
+  min-height: 72px;
+  padding: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.44);
+}
+
+.service-card-fact span,
+.service-card-fact small {
+  display: block;
+}
+
+.service-card-fact span {
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.service-card-fact b {
+  display: block;
+  margin-top: 5px;
+  overflow: hidden;
+  color: #0f172a;
+  font-size: 14px;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.service-card-fact small {
+  margin-top: 4px;
+  color: #64748b;
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+.service-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.service-card-actions .btn {
+  flex: 0 1 auto;
+}
+
+.patient-services-empty {
+  display: grid;
+  place-items: center;
+  min-height: 240px;
+  padding: 24px;
+  border-radius: 20px;
+  text-align: center;
+}
+
+.patient-services-empty svg {
+  width: 34px;
+  height: 34px;
+  margin-bottom: 12px;
+  color: #64748b;
+}
+
+.patient-services-empty h3 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 20px;
+}
+
+.patient-services-empty p {
+  max-width: 420px;
+  margin: 7px 0 0;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.patient-service-drawer-backdrop,
+.patient-booking-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: rgba(15, 23, 42, 0.3);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+}
+
+.patient-service-drawer-backdrop {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.patient-service-drawer {
+  width: min(560px, 100%);
+  height: 100%;
+  overflow-y: auto;
+  border-radius: 0;
+  border-top: 0;
+  border-right: 0;
+  border-bottom: 0;
+  animation: patientDrawerIn 0.28s var(--app-ease, ease) both;
+}
+
+.patient-service-drawer-header,
+.patient-service-drawer-actions,
+.patient-booking-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+  background: rgba(255, 255, 255, 0.68);
+  -webkit-backdrop-filter: blur(20px) saturate(175%);
+  backdrop-filter: blur(20px) saturate(175%);
+}
+
+.patient-service-drawer-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 24px 24px 16px;
+}
+
+.patient-service-drawer-header span {
+  display: block;
+  margin-bottom: 7px;
+  color: #2563eb;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.patient-service-drawer-header h2,
+.patient-booking-header h2 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 22px;
+  line-height: 1.15;
+}
+
+.patient-booking-header p {
+  margin: 6px 0 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.patient-service-drawer-content {
+  display: grid;
+  gap: 14px;
+  padding: 18px 24px 100px;
+}
+
+.drawer-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.drawer-summary-card,
+.patient-detail-section,
+.patient-doctor-item,
+.patient-drawer-empty,
+.booking-service-summary {
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.54);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+.drawer-summary-card,
+.patient-detail-section,
+.patient-doctor-item,
+.booking-service-summary {
+  padding: 16px;
+}
+
+.drawer-summary-card span,
+.drawer-summary-card small {
+  display: block;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.drawer-summary-card b {
+  display: block;
+  margin: 5px 0 4px;
+  overflow-wrap: anywhere;
+  color: #0f172a;
+  font-size: 20px;
+  line-height: 1.15;
+}
+
+.patient-detail-section h3 {
+  margin: 0 0 8px;
+  color: #0f172a;
+  font-size: 14px;
+}
+
+.patient-detail-section p {
+  margin: 0;
+  color: #475569;
+  font-size: 14px;
+  line-height: 1.56;
+}
+
+.patient-doctors-list {
+  display: grid;
+  gap: 8px;
+}
+
+.patient-doctor-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.patient-doctor-item b,
+.patient-doctor-item span {
+  display: block;
+}
+
+.patient-doctor-item b {
+  color: #0f172a;
+  font-size: 14px;
+}
+
+.patient-doctor-item span {
+  margin-top: 3px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.patient-doctor-item svg {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  color: #16a34a;
+}
+
+.patient-drawer-empty {
+  display: grid;
+  place-items: center;
+  min-height: 94px;
+  padding: 16px;
+  color: #64748b;
+  text-align: center;
+}
+
+.patient-drawer-empty svg {
+  width: 24px;
+  height: 24px;
+  margin-bottom: 8px;
+}
+
+.patient-drawer-empty p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.patient-service-drawer-actions {
+  position: sticky;
+  bottom: 0;
+  justify-content: flex-end;
+  padding: 14px 24px 24px;
+  border-top: 1px solid rgba(148, 163, 184, 0.18);
+  border-bottom: 0;
+}
+
+.patient-booking-backdrop {
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  overflow-y: auto;
+}
+
+.patient-booking-modal {
+  width: min(640px, 100%);
+  max-height: min(780px, calc(100vh - 48px));
+  overflow: hidden;
+  border-radius: 24px;
+  animation: patientModalIn 0.26s var(--app-ease, ease) both;
+}
+
+.patient-booking-header {
+  padding: 22px 24px 14px;
+}
+
+.patient-booking-form {
+  display: grid;
+  gap: 14px;
+  max-height: calc(100vh - 162px);
+  overflow-y: auto;
+  padding: 20px 24px 24px;
+}
+
+.booking-service-summary {
+  display: grid;
+  gap: 7px;
+}
+
+.booking-service-summary b {
+  color: #0f172a;
+  font-size: 16px;
+}
+
+.booking-service-summary span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.booking-date-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.patient-booking-form .field {
+  display: grid;
+  gap: 7px;
+  margin-bottom: 0;
+}
+
+.patient-booking-form .field span {
+  color: #475569;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.patient-booking-form input,
+.patient-booking-form select,
+.patient-booking-form textarea {
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.62);
+  color: #0f172a;
+  outline: 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.68);
+}
+
+.patient-booking-form input,
+.patient-booking-form select {
+  min-height: 44px;
+  padding: 0 12px;
+}
+
+.patient-booking-form textarea {
+  min-height: 92px;
+  padding: 12px;
+  resize: vertical;
+}
+
+.patient-booking-message {
+  min-height: 18px;
+  margin: 0;
+  color: #b91c1c;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.patient-booking-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.patient-service-toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 80;
+  max-width: min(390px, calc(100vw - 32px));
+  padding: 13px 16px;
+  border-radius: 16px;
+  color: #0f172a;
+  font-size: 14px;
+  font-weight: 750;
+  animation: patientToastIn 0.24s var(--app-ease, ease) both;
+}
+
+body.patient-service-dialog-open {
+  overflow: hidden;
+}
+
+.patient-service-card .btn[disabled],
+.patient-service-drawer-actions .btn[disabled],
+.patient-booking-actions .btn[disabled] {
+  opacity: 0.58;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.icon-red {
+  color: #be123c;
+  background: rgba(244, 63, 94, 0.13);
+}
+
+.icon-blue {
+  color: #1d4ed8;
+  background: rgba(59, 130, 246, 0.14);
+}
+
+.icon-purple {
+  color: #6d28d9;
+  background: rgba(124, 58, 237, 0.13);
+}
+
+.icon-orange {
+  color: #c2410c;
+  background: rgba(249, 115, 22, 0.14);
+}
+
+.icon-green {
+  color: #15803d;
+  background: rgba(34, 197, 94, 0.14);
+}
+
+@keyframes patientDrawerIn {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes patientModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes patientToastIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+html[data-theme="dark"] .service-search,
+html[data-theme="dark"] .service-filter,
+html[data-theme="dark"] .patient-services-meta > div,
+html[data-theme="dark"] .patient-service-card,
+html[data-theme="dark"] .patient-services-empty,
+html[data-theme="dark"] .patient-service-drawer,
+html[data-theme="dark"] .patient-booking-modal,
+html[data-theme="dark"] .patient-service-toast,
+html[data-theme="dark"] .service-card-fact,
+html[data-theme="dark"] .drawer-summary-card,
+html[data-theme="dark"] .patient-detail-section,
+html[data-theme="dark"] .patient-doctor-item,
+html[data-theme="dark"] .patient-drawer-empty,
+html[data-theme="dark"] .booking-service-summary {
+  border-color: rgba(148, 163, 184, 0.22);
+  background: rgba(15, 23, 42, 0.72);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+html[data-theme="dark"] .patient-service-drawer-header,
+html[data-theme="dark"] .patient-service-drawer-actions,
+html[data-theme="dark"] .patient-booking-header {
+  border-color: rgba(148, 163, 184, 0.18);
+  background: rgba(15, 23, 42, 0.74);
+}
+
+html[data-theme="dark"] .service-search input,
+html[data-theme="dark"] .service-filter select,
+html[data-theme="dark"] .patient-services-meta b,
+html[data-theme="dark"] .service-card-title h2,
+html[data-theme="dark"] .service-card-fact b,
+html[data-theme="dark"] .patient-services-empty h3,
+html[data-theme="dark"] .patient-service-drawer-header h2,
+html[data-theme="dark"] .drawer-summary-card b,
+html[data-theme="dark"] .patient-detail-section h3,
+html[data-theme="dark"] .patient-doctor-item b,
+html[data-theme="dark"] .patient-booking-header h2,
+html[data-theme="dark"] .booking-service-summary b,
+html[data-theme="dark"] .patient-service-toast {
+  color: #f8fafc;
+}
+
+html[data-theme="dark"] .service-search svg,
+html[data-theme="dark"] .service-filter span,
+html[data-theme="dark"] .patient-services-meta span,
+html[data-theme="dark"] .service-card-description,
+html[data-theme="dark"] .service-card-fact span,
+html[data-theme="dark"] .service-card-fact small,
+html[data-theme="dark"] .patient-services-empty p,
+html[data-theme="dark"] .drawer-summary-card span,
+html[data-theme="dark"] .drawer-summary-card small,
+html[data-theme="dark"] .patient-detail-section p,
+html[data-theme="dark"] .patient-doctor-item span,
+html[data-theme="dark"] .patient-drawer-empty,
+html[data-theme="dark"] .patient-booking-header p,
+html[data-theme="dark"] .booking-service-summary span,
+html[data-theme="dark"] .patient-booking-form .field span {
+  color: #cbd5e1;
+}
+
+html[data-theme="dark"] .patient-booking-form input,
+html[data-theme="dark"] .patient-booking-form select,
+html[data-theme="dark"] .patient-booking-form textarea {
+  border-color: rgba(148, 163, 184, 0.22);
+  background: rgba(2, 6, 23, 0.44);
+  color: #f8fafc;
+}
+
+@media (max-width: 1180px) {
+  .patient-services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .patient-services-toolbar,
+  .patient-services-meta,
+  .patient-services-grid,
+  .drawer-summary-grid,
+  .booking-date-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .patient-service-card {
+    min-height: 0;
+  }
+
+  .service-card-facts {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .patient-services-page .page-top {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .service-card-top {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .service-category-pill {
+    max-width: none;
+    align-self: flex-start;
+  }
+
+  .patient-booking-backdrop {
+    padding: 12px;
+  }
+
+  .patient-booking-modal {
+    max-height: calc(100vh - 24px);
+    border-radius: 20px;
+  }
+
+  .patient-booking-actions,
+  .patient-service-drawer-actions,
+  .service-card-actions {
+    flex-direction: column-reverse;
+  }
+
+  .patient-booking-actions .btn,
+  .patient-service-drawer-actions .btn,
+  .service-card-actions .btn {
+    width: 100%;
+  }
+
+  .patient-service-drawer {
+    width: 100%;
+  }
+}

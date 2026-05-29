@@ -1,0 +1,300 @@
+.settings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.settings-wide {
+  grid-column: 1 / -1;
+}
+
+.settings-card {
+  padding: 20px;
+}
+
+.settings-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.settings-fields.one-column {
+  grid-template-columns: 1fr;
+}
+
+.settings-span-2 {
+  grid-column: 1 / -1;
+}
+
+.settings-fields label {
+  margin-bottom: 0;
+}
+
+.settings-fields textarea {
+  width: 100%;
+  min-height: 96px;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 12px;
+  outline: none;
+  resize: vertical;
+  color: #111827;
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.settings-fields input[readonly],
+.settings-fields select[disabled] {
+  color: #64748b;
+  background: rgba(226, 232, 240, 0.55);
+  cursor: not-allowed;
+}
+
+.settings-subhead {
+  margin: 22px 0 12px;
+}
+
+.settings-subhead:first-of-type {
+  margin-top: 2px;
+}
+
+.settings-subhead h3 {
+  margin: 0;
+  color: #111827;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.settings-fieldset {
+  margin: 0 0 10px;
+  padding: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.42);
+}
+
+.settings-fieldset legend {
+  padding: 0 6px;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.checkbox-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(130px, 1fr));
+  gap: 10px 14px;
+}
+
+.checkbox-grid label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.checkbox-grid input {
+  flex: 0 0 auto;
+}
+
+.roles-table {
+  display: grid;
+  gap: 10px;
+  overflow-x: auto;
+}
+
+.roles-row {
+  min-width: 820px;
+  display: grid;
+  grid-template-columns: 1.1fr 1.1fr minmax(180px, 1.4fr) 120px 140px 150px;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.52);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.52);
+}
+
+.roles-row.roles-head {
+  min-height: 38px;
+  color: #64748b;
+  background: transparent;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.roles-row select {
+  min-height: 38px;
+  padding: 0 10px;
+  border: 1px solid rgba(148, 163, 184, 0.34);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.78);
+  color: #111827;
+  font-weight: 700;
+}
+
+.roles-name {
+  min-width: 0;
+  overflow: hidden;
+  color: #111827;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.roles-muted {
+  min-width: 0;
+  overflow: hidden;
+  color: #64748b;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.preview-shell {
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  min-height: 220px;
+  border: 1px solid rgba(255, 255, 255, 0.46);
+  border-radius: 16px;
+  background: rgba(248, 250, 252, 0.72);
+}
+
+.preview-sidebar {
+  padding: 16px;
+  border-right: 1px solid rgba(255, 255, 255, 0.46);
+  background: rgba(255, 255, 255, 0.58);
+}
+
+.preview-sidebar b,
+.preview-sidebar span {
+  display: block;
+}
+
+.preview-sidebar b {
+  color: #111827;
+  font-size: 14px;
+}
+
+.preview-sidebar span {
+  margin-top: 3px;
+  color: #6b7280;
+  font-size: 11px;
+}
+
+.preview-nav {
+  height: 32px;
+  margin-top: 12px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  color: #4b5563;
+  font-size: 12px;
+}
+
+.preview-nav.active {
+  color: var(--app-accent-dark);
+  background: color-mix(in srgb, var(--app-accent) 14%, white);
+}
+
+.preview-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 22px;
+}
+
+.preview-content span {
+  color: #6b7280;
+  font-size: 12px;
+}
+
+.preview-content b {
+  color: #111827;
+  font-size: 22px;
+}
+
+.preview-pill {
+  width: fit-content;
+  margin-top: 12px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  color: #16a34a;
+  background: #dcfce7;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.settings-message {
+  min-height: 20px;
+  margin-top: 14px;
+  color: #16a34a;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.settings-message.error {
+  color: #ef4444;
+}
+
+.settings-message.success {
+  color: #16a34a;
+}
+
+.settings-page .toast[hidden] {
+  display: none;
+}
+
+.settings-page .toast {
+  display: block;
+}
+
+html[data-theme="dark"] .preview-shell,
+html[data-theme="dark"] .preview-sidebar {
+  border-color: rgba(148, 163, 184, 0.22);
+  background: rgba(30, 41, 59, 0.72);
+}
+
+html[data-theme="dark"] .settings-fields textarea,
+html[data-theme="dark"] .settings-fieldset,
+html[data-theme="dark"] .roles-row,
+html[data-theme="dark"] .roles-row select {
+  border-color: rgba(148, 163, 184, 0.22);
+  background: rgba(15, 23, 42, 0.48);
+  color: #e5e7eb;
+}
+
+html[data-theme="dark"] .settings-fields input[readonly] {
+  color: #cbd5e1;
+  background: rgba(15, 23, 42, 0.54);
+}
+
+html[data-theme="dark"] .settings-subhead h3,
+html[data-theme="dark"] .roles-name {
+  color: #f8fafc;
+}
+
+html[data-theme="dark"] .checkbox-grid label,
+html[data-theme="dark"] .roles-muted,
+html[data-theme="dark"] .settings-fieldset legend {
+  color: #cbd5e1;
+}
+
+@media (max-width: 1040px) {
+  .settings-grid,
+  .settings-fields,
+  .checkbox-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .settings-span-2 {
+    grid-column: auto;
+  }
+}

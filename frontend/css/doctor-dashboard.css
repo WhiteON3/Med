@@ -1,0 +1,125 @@
+.doctor-page .doctor-main {
+  padding-bottom: 44px;
+}
+
+.doctor-page .doctor-hero {
+  align-items: center;
+}
+
+.doctor-page .doctor-hero h1 {
+  max-width: 760px;
+}
+
+.doctor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.doctor-avatar,
+.profile-avatar {
+  color: #fff;
+  background: linear-gradient(145deg, rgba(34, 197, 94, 0.94), rgba(37, 99, 235, 0.86));
+  box-shadow: 0 12px 26px rgba(34, 197, 94, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.doctor-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.doctor-metrics .metric-card {
+  grid-template-columns: 1fr;
+  min-height: 142px;
+  padding: 20px;
+}
+
+.doctor-metrics .metric-card strong {
+  font-size: clamp(30px, 4vw, 42px);
+}
+
+.doctor-metrics .metric-card small {
+  margin-top: 9px;
+}
+
+.doctor-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(280px, 0.75fr);
+  gap: 18px;
+}
+
+.appointment-item {
+  grid-template-columns: 76px minmax(0, 1fr) minmax(120px, 0.6fr);
+}
+
+.appointment-time {
+  color: #16a34a;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.appointment-comment {
+  display: block;
+  overflow: hidden;
+  margin-top: 3px;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.quick-panel {
+  align-self: start;
+}
+
+.doctor-page .quick-action {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 58px;
+  color: #111827;
+  font-weight: 760;
+}
+
+.doctor-page .quick-action svg,
+.doctor-page .quick-action i {
+  width: 18px;
+  height: 18px;
+  color: #16a34a;
+}
+
+@media (max-width: 1180px) {
+  .doctor-grid,
+  .doctor-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .doctor-page .doctor-hero {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .doctor-actions {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 760px) {
+  .doctor-page .doctor-main {
+    padding: 22px 16px 32px;
+  }
+
+  .doctor-actions,
+  .doctor-actions .btn {
+    width: 100%;
+  }
+
+  .appointment-item {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+}

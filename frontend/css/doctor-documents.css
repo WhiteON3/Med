@@ -1,0 +1,9 @@
+@import url("/css/documents.css");
+
+.doctor-documents-page .doctor-hero {
+  align-items: flex-end;
+}
+
+.doctor-documents-page .documents-panel {
+  margin-top: 0;
+}

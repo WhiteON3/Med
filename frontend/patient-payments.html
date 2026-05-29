@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мои платежи</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/ui.css">
+  <link rel="stylesheet" href="/css/patient-payments.css">
+  <script src="/js/vendor-fallbacks.js"></script>
+</head>
+<body data-required-role="patient" data-sidebar-role="patient">
+<div class="layout">
+  <aside class="sidebar"></aside>
+
+  <main class="content">
+    <header class="page-top">
+      <div class="page-title">
+        <h1>Мои платежи</h1>
+        <p>История оплат и ожидающие платежи по вашим услугам и записям.</p>
+      </div>
+      <div class="user-pill">
+        <span class="user-avatar" id="userInitials">П</span>
+        <div>
+          <b id="userName">Пациент</b>
+          <span id="userEmail"></span>
+        </div>
+      </div>
+    </header>
+
+    <div id="paymentsLoading" class="loading">Загрузка...</div>
+    <div id="paymentsError" class="error-state" hidden></div>
+
+    <div id="paymentsContent" hidden>
+      <section class="payments-summary">
+        <div class="card payment-stat">
+          <span>Всего к оплате</span>
+          <strong id="paymentsTotal">0 ₽</strong>
+        </div>
+        <div class="card payment-stat">
+          <span>Оплачено</span>
+          <strong id="paymentsPaid">0 ₽</strong>
+        </div>
+        <div class="card payment-stat">
+          <span>Ожидает оплаты</span>
+          <strong id="paymentsPending">0 ₽</strong>
+        </div>
+      </section>
+
+      <section class="card section-card">
+        <div class="section-title">
+          <div>
+            <h2>Список платежей</h2>
+            <p>Нажмите на платёж, чтобы открыть детали.</p>
+          </div>
+          <div class="patient-payment-filters">
+            <label class="search">
+              <i data-lucide="search"></i>
+              <input id="patientPaymentSearch" type="search" placeholder="Услуга или ID">
+            </label>
+            <select id="patientPaymentStatusFilter" aria-label="Фильтр платежей по статусу">
+              <option value="all">Все</option>
+              <option value="pending">pending</option>
+              <option value="paid">paid</option>
+              <option value="cancelled">cancelled</option>
+              <option value="failed">failed</option>
+              <option value="refunded">refunded</option>
+            </select>
+            <select id="patientPaymentMethodFilter" aria-label="Фильтр по способу оплаты">
+              <option value="all">Все способы</option>
+              <option value="cash">cash</option>
+              <option value="card">card</option>
+              <option value="online">online</option>
+              <option value="balance">balance</option>
+            </select>
+            <select id="patientPaymentDatePreset" aria-label="Фильтр платежей по дате">
+              <option value="all">Все даты</option>
+              <option value="today">Сегодня</option>
+              <option value="week">Неделя</option>
+              <option value="month">Месяц</option>
+              <option value="year">Год</option>
+              <option value="custom">Период</option>
+            </select>
+            <span data-payment-date-custom hidden>
+              <input id="patientPaymentDateFrom" type="date" aria-label="Дата с">
+              <input id="patientPaymentDateTo" type="date" aria-label="Дата по">
+            </span>
+            <input id="patientPaymentMinAmount" type="number" min="0" step="0.01" placeholder="Сумма от">
+            <input id="patientPaymentMaxAmount" type="number" min="0" step="0.01" placeholder="Сумма до">
+            <select id="patientPaymentSort" aria-label="Сортировка платежей">
+              <option value="created:desc">Дата ↓</option>
+              <option value="created:asc">Дата ↑</option>
+              <option value="amount:asc">Сумма ↑</option>
+              <option value="amount:desc">Сумма ↓</option>
+              <option value="status:asc">Статус ↑</option>
+            </select>
+            <button id="applyPatientPaymentFilters" class="btn btn-primary" type="button">
+              <i data-lucide="filter"></i>
+              Применить
+            </button>
+            <button id="resetPatientPaymentFilters" class="btn btn-secondary" type="button">
+              <i data-lucide="rotate-ccw"></i>
+              Сбросить
+            </button>
+            <div id="patientPaymentFilterChips" class="filter-chips" aria-live="polite"></div>
+          </div>
+        </div>
+        <div id="paymentsList" class="list-stack"></div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div id="paymentDetailsModal" class="modal-backdrop" hidden>
+  <div class="modal card payment-details">
+    <div class="modal-header">
+      <div>
+        <h2>Детали платежа</h2>
+        <p>Информация о выбранной оплате.</p>
+      </div>
+      <button class="modal-close" id="closePaymentDetailsBtn" type="button" aria-label="Закрыть">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <div id="paymentDetails" class="details-panel"></div>
+  </div>
+</div>
+
+<div id="paymentPayModal" class="modal-backdrop" hidden>
+  <div class="modal card payment-confirm">
+    <div class="modal-header">
+      <div>
+        <h2>Оплата</h2>
+        <p>Подтверждение внутренней онлайн-оплаты.</p>
+      </div>
+      <button class="modal-close" id="closePaymentPayBtn" type="button" aria-label="Закрыть">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <div id="paymentPayDetails" class="details-panel"></div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="cancelPaymentPayBtn" type="button">Отмена</button>
+      <button class="btn btn-primary" id="confirmPaymentPayBtn" type="button">
+        <i data-lucide="credit-card"></i>
+        Оплатить
+      </button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="/js/authGuard.js"></script>
+<script src="/js/app-settings.js"></script>
+<script src="/js/theme.js"></script>
+<script src="/js/app-layout.js"></script>
+<script src="/js/ui-helpers.js"></script>
+<script src="/js/data-tools.js"></script>
+<script src="/js/patient-payments.js"></script>
+</body>
+</html>

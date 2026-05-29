@@ -1,0 +1,243 @@
+.medical-card-widget {
+  display: grid;
+  gap: 16px;
+}
+
+.medical-card-toolbar,
+.medical-card-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.medical-card-heading h2,
+.medical-card-section h3 {
+  margin: 0;
+  color: #0f172a;
+  font-weight: 820;
+}
+
+.medical-card-heading h2 {
+  font-size: 20px;
+}
+
+.medical-card-heading p {
+  margin: 5px 0 0;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.medical-card-actions,
+.medical-card-row-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.medical-card-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.medical-card-metric,
+.medical-card-section,
+.medical-card-record,
+.medical-card-file {
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.64);
+}
+
+.medical-card-metric {
+  display: grid;
+  gap: 5px;
+  min-height: 74px;
+  padding: 14px;
+}
+
+.medical-card-metric span {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 760;
+}
+
+.medical-card-metric b {
+  color: #0f172a;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.medical-card-section {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+}
+
+.medical-card-section h3 {
+  font-size: 16px;
+}
+
+.medical-card-list {
+  display: grid;
+  gap: 10px;
+}
+
+.medical-card-record {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+}
+
+.medical-card-record-head,
+.medical-card-file {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.medical-card-record-head b,
+.medical-card-file b {
+  display: block;
+  overflow: hidden;
+  color: #0f172a;
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.medical-card-record-head span,
+.medical-card-file span,
+.medical-card-file small {
+  display: block;
+  margin-top: 3px;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.medical-card-text-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.medical-card-note {
+  display: grid;
+  gap: 5px;
+  min-height: 76px;
+  padding: 11px;
+  border: 1px solid rgba(226, 232, 240, 0.72);
+  border-radius: 12px;
+  background: rgba(248, 250, 252, 0.64);
+}
+
+.medical-card-note span {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.medical-card-note p {
+  margin: 0;
+  color: #0f172a;
+  font-size: 13px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.medical-card-note.is-empty p {
+  color: #94a3b8;
+}
+
+.medical-card-file {
+  min-height: 64px;
+  padding: 12px;
+}
+
+.medical-card-file-main {
+  min-width: 0;
+}
+
+.medical-card-visit-empty {
+  color: #94a3b8;
+  font-size: 13px;
+  font-weight: 740;
+}
+
+.medical-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.medical-form-grid label,
+.medical-file-form label {
+  display: grid;
+  gap: 6px;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 760;
+}
+
+.medical-form-grid label.full,
+.medical-file-form label.full {
+  grid-column: 1 / -1;
+}
+
+.medical-form-grid textarea {
+  min-height: 104px;
+}
+
+.medical-file-form {
+  display: grid;
+  gap: 12px;
+}
+
+.medical-file-hint,
+.medical-form-message {
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.medical-form-message.is-error {
+  color: #b91c1c;
+  font-weight: 760;
+}
+
+.patient-medical-card-page .medical-card-shell {
+  display: grid;
+  gap: 18px;
+}
+
+.patient-medical-card-page .medical-card-page-panel {
+  padding: 20px;
+}
+
+@media (max-width: 920px) {
+  .medical-card-toolbar,
+  .medical-card-heading,
+  .medical-card-record-head,
+  .medical-card-file {
+    grid-template-columns: 1fr;
+  }
+
+  .medical-card-summary,
+  .medical-card-text-grid,
+  .medical-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .medical-card-actions,
+  .medical-card-row-actions {
+    justify-content: flex-start;
+  }
+}

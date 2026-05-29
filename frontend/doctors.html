@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Врачи</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+  <link rel="stylesheet" href="/css/ui.css">
+  <link rel="stylesheet" href="/css/doctors.css">
+
+  <script src="/js/vendor-fallbacks.js"></script>
+</head>
+
+<body class="doctors-page" data-required-role="admin" data-sidebar-role="admin">
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar"></aside>
+
+  <!-- MAIN -->
+  <main class="main page active" id="pageContent">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="top-right">
+        <div class="user">
+          <img src="/avatar.svg">
+          <div class="user-info">
+            <b id="userName">Администратор</b>
+            <span id="userEmail"></span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- HEADER -->
+    <section class="page-header">
+      <div>
+        <h1>Врачи</h1>
+        <p>Управление персоналом клиники</p>
+      </div>
+
+      <button id="addDoctorBtn" class="btn btn-primary" type="button">
+        <i data-lucide="plus"></i>
+        Добавить врача
+      </button>
+    </section>
+
+    <!-- FILTERS -->
+    <section class="filters" id="filters">
+      <div class="search">
+        <i data-lucide="search"></i>
+        <input id="search" placeholder="Имя, фамилия, email, специализация или статус">
+      </div>
+
+      <select id="specializationFilter">
+        <option>Все специализации</option>
+      </select>
+
+      <select id="doctorStatusFilter">
+        <option value="all">Все статусы</option>
+        <option value="active">Активен</option>
+        <option value="inactive">Неактивен</option>
+      </select>
+
+      <div class="filter-actions">
+        <button id="applyDoctorFilters" class="btn btn-primary" type="button">
+          <i data-lucide="filter"></i>
+          Применить
+        </button>
+        <button id="resetDoctorFilters" class="btn btn-secondary" type="button">
+          <i data-lucide="rotate-ccw"></i>
+          Сбросить
+        </button>
+      </div>
+
+      <div id="doctorFilterChips" class="filter-chips" aria-live="polite"></div>
+    </section>
+
+    <!-- TABLE -->
+    <section class="table">
+
+      <div class="table-header">
+        <div><button class="sort-btn" type="button" data-sort="name">Врач <span data-sort-icon>↕</span></button></div>
+        <div><button class="sort-btn" type="button" data-sort="specialization">Специализация <span data-sort-icon>↕</span></button></div>
+        <div><button class="sort-btn" type="button" data-sort="services">Услуги <span data-sort-icon>↕</span></button></div>
+        <div><button class="sort-btn" type="button" data-sort="experience">Опыт <span data-sort-icon>↕</span></button></div>
+        <div><button class="sort-btn" type="button" data-sort="salary">Ставка <span data-sort-icon>↕</span></button></div>
+        <div><button class="sort-btn" type="button" data-sort="status">Доступность <span data-sort-icon>↕</span></button></div>
+        <div>Действия</div>
+      </div>
+
+      <!-- rows will be inserted here -->
+      <div class="table-body" id="doctorsList"></div>
+
+      <div id="emptyState" class="empty-state is-hidden">
+        <i data-lucide="user-x"></i>
+        <h3>Нет врачей</h3>
+        <p>Здесь появится информация после добавления.</p>
+      </div>
+
+    </section>
+
+    <!-- PAGINATION -->
+    <div class="pagination" id="pagination" role="navigation"></div>
+
+  </main>
+
+</div>
+
+<script src="/js/authGuard.js"></script>
+<script src="/js/app-settings.js"></script>
+<script src="/js/theme.js"></script>
+<script src="/js/app-layout.js"></script>
+<script src="/js/ui-helpers.js"></script>
+<script src="/js/data-tools.js"></script>
+<script src="/js/doctors.js"></script>
+
+</body>
+</html>

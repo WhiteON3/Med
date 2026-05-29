@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Детали врача</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/ui.css">
+  <link rel="stylesheet" href="/css/doctor-details.css">
+  <script src="/js/vendor-fallbacks.js"></script>
+</head>
+<body class="details-page doctor-details-page">
+<script>document.body.dataset.sidebarRole = localStorage.getItem("role") || "admin";</script>
+<div class="layout">
+  <aside class="sidebar"></aside>
+  <main class="main page active" id="pageContent">
+    <header class="topbar">
+      <div class="top-right">
+        <div class="user">
+          <img src="/avatar.svg" alt="">
+          <div><b id="userName">Пользователь</b><span id="userEmail"></span></div>
+        </div>
+      </div>
+    </header>
+
+    <section class="details-shell">
+      <div class="details-hero">
+        <div>
+          <span class="details-kicker">Врач</span>
+          <h1 class="details-title" id="detailsTitle">Детали врача</h1>
+          <p class="details-subtitle" id="detailsSubtitle">Профиль, услуги, расписание и пациенты врача.</p>
+        </div>
+        <div class="details-actions">
+          <button class="btn btn-secondary" id="detailsBackBtn" type="button">
+            <i data-lucide="arrow-left"></i>
+            Назад
+          </button>
+          <a class="btn btn-primary" id="editDoctorLink" href="/doctors.html" hidden>
+            <i data-lucide="edit-3"></i>
+            Редактировать
+          </a>
+        </div>
+      </div>
+
+      <div id="detailsLoading" class="loading">Загрузка деталей...</div>
+      <div id="detailsError" class="error-state" hidden></div>
+      <div id="detailsContent" class="details-grid" hidden></div>
+    </section>
+  </main>
+</div>
+
+<script src="/js/authGuard.js"></script>
+<script src="/js/app-settings.js"></script>
+<script src="/js/theme.js"></script>
+<script src="/js/app-layout.js"></script>
+<script src="/js/ui-helpers.js"></script>
+<script src="/js/detail-utils.js"></script>
+<script src="/js/doctor-details.js"></script>
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>MediCare Admin</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+  <link rel="stylesheet" href="/css/ui.css">
+  <link rel="stylesheet" href="/css/dashboard.css?v=premium-20260511c">
+
+    <script src="/js/vendor-fallbacks.js?v=premium-20260511"></script>
+</head>
+
+<body class="premium-dashboard-page" data-required-role="admin" data-sidebar-role="admin">
+
+<div class="dashboard-ambient" aria-hidden="true">
+  <span class="ambient-ribbon ambient-ribbon-a"></span>
+  <span class="ambient-ribbon ambient-ribbon-b"></span>
+  <span class="ambient-ribbon ambient-ribbon-c"></span>
+</div>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar"></aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <header class="topbar">
+
+      <div class="top-left"></div>
+
+      <div class="top-right">
+
+        <button class="btn icon-btn" data-href="/report.html" title="Отчёты">
+          <i data-lucide="bar-chart-3"></i>
+        </button>
+
+        <button class="btn icon-btn" data-href="/payments.html" title="Платежи">
+          <i data-lucide="mail"></i>
+        </button>
+
+        <div class="user">
+          <img src="/avatar.svg">
+          <div>
+            <b id="userName">Администратор</b>
+            <span></span>
+          </div>
+        </div>
+
+      </div>
+
+    </header>
+
+    <section class="page-header dashboard-hero" data-reveal>
+      <div>
+        <h1>Главная панель</h1>
+        <p>Обзор ключевых показателей клиники</p>
+      </div>
+      <div class="dashboard-live-chip" aria-label="Статус данных">
+        <span></span>
+        Реальные данные PostgreSQL
+      </div>
+    </section>
+
+    <section class="card admin-quick-actions" aria-label="Быстрые действия" data-reveal>
+      <button class="quick-action" type="button" data-href="/calendar.html?action=create">
+        <span class="dashboard-card-icon"><i data-lucide="calendar-plus"></i></span>
+        <b>Создать запись</b>
+      </button>
+      <button class="quick-action" type="button" data-href="/human.html?action=add">
+        <span class="dashboard-card-icon"><i data-lucide="user-plus"></i></span>
+        <b>Добавить пациента</b>
+      </button>
+      <button class="quick-action" type="button" data-href="/doctors.html?action=add">
+        <span class="dashboard-card-icon"><i data-lucide="user-round-plus"></i></span>
+        <b>Добавить врача</b>
+      </button>
+      <button class="quick-action" type="button" data-href="/moneysevice.html?action=add">
+        <span class="dashboard-card-icon"><i data-lucide="stethoscope"></i></span>
+        <b>Добавить услугу</b>
+      </button>
+      <button class="quick-action" type="button" data-href="/payments.html">
+        <span class="dashboard-card-icon"><i data-lucide="receipt"></i></span>
+        <b>Открыть платежи</b>
+      </button>
+      <button class="quick-action" type="button" data-href="/report.html">
+        <span class="dashboard-card-icon"><i data-lucide="bar-chart-3"></i></span>
+        <b>Открыть отчёты</b>
+      </button>
+    </section>
+
+    <section class="stats" data-reveal>
+
+      <div class="card stat-card interactive clickable-card" data-href="/human.html">
+        <div class="icon green"><i data-lucide="users"></i></div>
+        <div>
+          <p>Всего пациентов</p>
+          <h2 id="patientsTotal">0</h2>
+          <span class="stat-trend" id="patientsTrend">Регистрации загружаются</span>
+        </div>
+      </div>
+
+      <div class="card stat-card interactive clickable-card" data-href="/calendar.html">
+        <div class="icon blue"><i data-lucide="calendar"></i></div>
+        <div>
+          <p>Записей сегодня</p>
+          <h2 id="appointmentsToday">0</h2>
+          <span class="stat-trend" id="appointmentsTrend">Нагрузка за период</span>
+        </div>
+      </div>
+
+      <div class="card stat-card interactive clickable-card" data-href="/doctors.html">
+        <div class="icon purple"><i data-lucide="user"></i></div>
+        <div>
+          <p>Врачей</p>
+          <h2 id="doctorsTotal">0</h2>
+          <span class="stat-trend" id="doctorsTrend">Команда клиники</span>
+        </div>
+      </div>
+
+      <div class="card stat-card interactive clickable-card" data-href="/payments.html">
+        <div class="icon orange"><i data-lucide="wallet"></i></div>
+        <div>
+          <p>Выручка</p>
+          <h2 id="revenueTotal">0 ₽</h2>
+          <span class="stat-trend" id="revenueTrend">Оплаты анализируются</span>
+        </div>
+        <canvas id="dashboardFinanceChart" class="stat-mini-chart" aria-label="Статус оплат"></canvas>
+      </div>
+
+    </section>
+
+    <section class="charts-grid" data-reveal>
+      <div class="card chart-card chart-card-wide">
+        <div class="chart-card-head">
+          <div>
+            <span class="chart-kicker">Revenue intelligence</span>
+            <h3>Доход</h3>
+            <p id="revenueChartMeta">Оплаченные платежи по выбранному периоду</p>
+          </div>
+          <div class="period-switch" role="group" aria-label="Период дохода">
+            <button type="button" data-revenue-period="day">Дни</button>
+            <button type="button" class="active" data-revenue-period="month">Месяцы</button>
+            <button type="button" data-revenue-period="year">Годы</button>
+          </div>
+        </div>
+        <div class="chart-canvas-wrap">
+          <canvas id="revenueChart"></canvas>
+        </div>
+      </div>
+
+      <div class="card chart-card">
+        <div class="chart-card-head">
+          <div>
+            <span class="chart-kicker">Patient growth</span>
+            <h3>Пациенты</h3>
+            <p id="patientsChartMeta">Новые и активные пациенты</p>
+          </div>
+        </div>
+        <div class="chart-canvas-wrap">
+          <canvas id="patientsChart"></canvas>
+        </div>
+      </div>
+
+      <div class="card chart-card">
+        <div class="chart-card-head">
+          <div>
+            <span class="chart-kicker">Clinic load</span>
+            <h3>Записи</h3>
+            <p id="appointmentsChartMeta">Активные, завершённые и отменённые записи</p>
+          </div>
+        </div>
+        <div class="chart-canvas-wrap">
+          <canvas id="appointmentsStatusChart"></canvas>
+        </div>
+      </div>
+
+      <div class="card chart-card">
+        <div class="chart-card-head">
+          <div>
+            <span class="chart-kicker">Service mix</span>
+            <h3>Популярные услуги</h3>
+            <p id="servicesChartMeta">Доля услуг в записях</p>
+          </div>
+        </div>
+        <div class="chart-canvas-wrap">
+          <canvas id="servicesChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section class="dashboard-panels" data-reveal>
+
+      <div class="card today-card">
+        <div class="card-header">
+          <h3>Сегодня</h3>
+          <button class="btn btn-secondary" data-href="/calendar.html">Смотреть все</button>
+        </div>
+
+        <div class="appointments"></div>
+      </div>
+
+      <div class="card doctors-card interactive clickable-card" data-href="/doctors.html">
+        <div class="card-header">
+          <h3>Врачи клиники</h3>
+        </div>
+        <div id="doctorsPreview" class="dashboard-card-list"></div>
+      </div>
+
+      <div class="card patients-card interactive clickable-card" data-href="/human.html">
+        <div class="card-header">
+          <h3>Новые пациенты</h3>
+        </div>
+
+        <div id="patientsPreview"></div>
+      </div>
+
+    </section>
+
+  </main>
+
+</div>
+
+<script src="/js/authGuard.js"></script>
+<script src="/js/app-settings.js"></script>
+<script src="/js/theme.js"></script>
+<script src="/js/app-layout.js"></script>
+<script src="/js/ui-helpers.js"></script>
+<script src="/js/charts-theme.js"></script>
+<script src="/js/dashboard.js?v=premium-20260511"></script>
+
+</body>
+</html>

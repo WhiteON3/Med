@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мои документы</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/ui.css">
+  <link rel="stylesheet" href="/css/patient-documents.css">
+  <script src="/js/vendor-fallbacks.js"></script>
+</head>
+<body class="patient-documents-page" data-required-role="patient" data-sidebar-role="patient">
+<div class="layout">
+  <aside class="sidebar"></aside>
+
+  <main class="content page active" id="pageContent">
+    <header class="page-top">
+      <div class="page-title">
+        <h1>Мои документы</h1>
+        <p>Выписки, справки и заключения, оформленные врачом или клиникой</p>
+      </div>
+      <div class="user-pill">
+        <span class="user-avatar" id="userInitials">П</span>
+        <div>
+          <b id="userName">Пациент</b>
+          <span id="userEmail"></span>
+        </div>
+      </div>
+    </header>
+
+    <section class="documents-filters" aria-label="Фильтры документов пациента">
+      <div class="search">
+        <i data-lucide="search"></i>
+        <input id="documentsSearch" placeholder="Название или врач">
+      </div>
+      <select id="documentsTypeFilter" class="documents-filter-control">
+        <option value="">Все типы</option>
+        <option value="patient_extract">Выписка пациента</option>
+        <option value="medical_certificate">Медицинская справка</option>
+        <option value="doctor_conclusion">Заключение врача</option>
+      </select>
+      <select id="documentsStatusFilter" class="documents-filter-control">
+        <option value="">Все статусы</option>
+        <option value="draft">Черновик</option>
+        <option value="issued">Выдан</option>
+        <option value="cancelled">Отменён</option>
+      </select>
+    </section>
+
+    <section class="card documents-panel">
+      <div class="documents-table-header">
+        <span>Документ</span>
+        <span>Пациент</span>
+        <span>Врач</span>
+        <span>Дата</span>
+        <span>Статус</span>
+        <span>Действия</span>
+      </div>
+      <div class="table-body documents-list" id="documentsList"></div>
+      <div id="documentsEmpty" class="empty-state" hidden></div>
+    </section>
+  </main>
+</div>
+
+<div id="printArea" hidden></div>
+
+<script src="/js/authGuard.js"></script>
+<script src="/js/app-settings.js"></script>
+<script src="/js/theme.js"></script>
+<script src="/js/app-layout.js"></script>
+<script src="/js/ui-helpers.js"></script>
+<script src="/js/documents-ui.js"></script>
+<script src="/js/patient-documents.js"></script>
+</body>
+</html>

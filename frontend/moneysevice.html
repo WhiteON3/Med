@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Услуги и цены</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+  <link rel="stylesheet" href="/css/ui.css">
+  <link rel="stylesheet" href="/css/moneysevice.css">
+
+  <!-- ИКОНКИ -->
+  <script src="/js/vendor-fallbacks.js"></script>
+</head>
+
+<body class="services-page" data-required-role="admin" data-sidebar-role="admin">
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar"></aside>
+
+  <!-- MAIN -->
+  <main class="main page active" id="pageContent">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+
+      <div class="left">
+        <div></div>
+      </div>
+
+      <div class="right">
+
+        <button class="btn icon-btn" data-href="/report.html" title="Отчёты" type="button">
+          <i data-lucide="bar-chart-3"></i>
+        </button>
+
+        <div class="user">
+          <img src="/avatar.svg" />
+          <div class="user-info">
+            <b id="userName">Администратор</b>
+            <span id="userEmail"></span>
+          </div>
+        </div>
+
+      </div>
+
+    </header>
+
+    <section class="page-header">
+      <div>
+        <h1>Услуги и цены</h1>
+        <p>Каталог услуг клиники, цены, длительность, статус и доступность для записи</p>
+      </div>
+
+      <button id="addServiceBtn" class="btn btn-primary" type="button">
+        <i data-lucide="plus"></i>
+        Добавить услугу
+      </button>
+    </section>
+
+    <section class="service-toolbar" id="filters" aria-label="Фильтры услуг">
+
+      <div class="search">
+        <i data-lucide="search"></i>
+        <input id="searchService" type="search" placeholder="Поиск услуги..." autocomplete="off" />
+      </div>
+
+      <label class="filter-control" for="categoryFilter">
+        <span>Категория</span>
+        <select id="categoryFilter"></select>
+      </label>
+
+      <label class="filter-control" for="statusFilter">
+        <span>Статус</span>
+        <select id="statusFilter"></select>
+      </label>
+
+      <label class="filter-control" for="displayCurrency">
+        <span>Валюта</span>
+        <select id="displayCurrency"></select>
+      </label>
+
+      <div class="filter-actions">
+        <button id="applyServiceFilters" class="btn btn-primary" type="button">
+          <i data-lucide="filter"></i>
+          Применить
+        </button>
+        <button id="resetServiceFilters" class="btn btn-secondary" type="button">
+          <i data-lucide="rotate-ccw"></i>
+          Сбросить
+        </button>
+      </div>
+
+      <div id="serviceFilterChips" class="filter-chips" aria-live="polite"></div>
+
+    </section>
+
+    <section class="service-meta" aria-live="polite">
+      <div>
+        <span>Всего услуг</span>
+        <b id="servicesTotal">0</b>
+      </div>
+      <div>
+        <span>Активные</span>
+        <b id="servicesActive">0</b>
+      </div>
+      <div>
+        <span>Курсы валют</span>
+        <b id="ratesStatus">fallback</b>
+      </div>
+    </section>
+
+    <section class="services-table table" id="servicesTable">
+      <div class="table-header">
+        <div><button class="sort-btn" type="button" data-sort="name">Название услуги <span data-sort-icon>↕</span></button></div>
+        <div><button class="sort-btn" type="button" data-sort="category">Категория <span data-sort-icon>↕</span></button></div>
+        <div><button class="sort-btn" type="button" data-sort="price">Цена <span data-sort-icon>↕</span></button></div>
+        <div><button class="sort-btn" type="button" data-sort="duration">Длительность <span data-sort-icon>↕</span></button></div>
+        <div><button class="sort-btn" type="button" data-sort="status">Статус <span data-sort-icon>↕</span></button></div>
+        <div>Описание</div>
+        <div>Действия</div>
+      </div>
+
+      <div id="servicesList" class="table-body services-list"></div>
+
+      <div id="emptyState" class="empty-state is-hidden">
+        <i data-lucide="inbox"></i>
+        <h3>Услуги не найдены</h3>
+        <p>Измените поиск или фильтры.</p>
+      </div>
+
+    </section>
+
+    <div class="pagination" id="pagination" role="navigation">
+    </div>
+
+  </main>
+
+</div>
+
+<div id="serviceToast" class="service-toast" hidden></div>
+
+<div id="serviceFormModal" class="service-modal-backdrop" hidden>
+  <section class="service-modal" role="dialog" aria-modal="true" aria-labelledby="serviceFormTitle">
+    <header class="service-modal-header">
+      <div>
+        <h2 id="serviceFormTitle">Новая услуга</h2>
+        <p id="serviceFormSubtitle">Заполните параметры услуги</p>
+      </div>
+      <button id="closeServiceFormBtn" class="btn icon-btn" type="button" aria-label="Закрыть форму">
+        <i data-lucide="x"></i>
+      </button>
+    </header>
+
+    <form id="serviceForm" class="service-form">
+      <input id="serviceId" name="id" type="hidden">
+
+      <label class="field">
+        <span>Название услуги</span>
+        <input id="serviceName" name="name" type="text" required autocomplete="off">
+      </label>
+
+      <label class="field">
+        <span>Категория</span>
+        <select id="serviceCategory" name="category" required></select>
+      </label>
+
+      <label class="field field-wide">
+        <span>Описание</span>
+        <textarea id="serviceDescription" name="description" rows="3"></textarea>
+      </label>
+
+      <label class="field field-wide">
+        <span>Для чего требуется</span>
+        <textarea id="serviceRequirements" name="requirements" rows="3"></textarea>
+      </label>
+
+      <label class="field">
+        <span>Кому подходит</span>
+        <textarea id="serviceSuitableFor" name="suitable_for" rows="3"></textarea>
+      </label>
+
+      <label class="field">
+        <span>Как проходит</span>
+        <textarea id="serviceProcess" name="process" rows="3"></textarea>
+      </label>
+
+      <label class="field field-wide">
+        <span>Подготовка</span>
+        <textarea id="servicePreparation" name="preparation" rows="3"></textarea>
+      </label>
+
+      <label class="field">
+        <span>Цена</span>
+        <input id="servicePrice" name="price" type="number" min="0" step="0.01" required>
+      </label>
+
+      <label class="field">
+        <span>Валюта</span>
+        <select id="serviceCurrency" name="currency" required></select>
+      </label>
+
+      <label class="field">
+        <span>Длительность, мин</span>
+        <input id="serviceDuration" name="duration" type="number" min="1" step="1" required>
+      </label>
+
+      <label class="field">
+        <span>Статус</span>
+        <select id="serviceStatus" name="status" required></select>
+      </label>
+
+      <p id="serviceFormError" class="form-error" role="alert"></p>
+
+      <div class="service-form-actions">
+        <button id="cancelServiceFormBtn" class="btn btn-secondary" type="button">Отмена</button>
+        <button class="btn btn-primary" type="submit">
+          <i data-lucide="save"></i>
+          Сохранить
+        </button>
+      </div>
+    </form>
+  </section>
+</div>
+
+<div id="serviceDrawerBackdrop" class="service-drawer-backdrop" hidden>
+  <aside id="serviceDrawer" class="service-drawer" role="dialog" aria-modal="true" aria-labelledby="drawerServiceTitle">
+    <header class="service-drawer-header">
+      <div>
+        <span id="drawerServiceCategory"></span>
+        <h2 id="drawerServiceTitle">Услуга</h2>
+      </div>
+      <button id="closeServiceDrawerBtn" class="btn icon-btn" type="button" aria-label="Закрыть карточку">
+        <i data-lucide="x"></i>
+      </button>
+    </header>
+
+    <div id="serviceDrawerContent" class="service-drawer-content"></div>
+
+    <footer id="serviceDrawerActions" class="service-drawer-actions"></footer>
+  </aside>
+</div>
+
+<script src="/js/authGuard.js"></script>
+<script src="/js/app-settings.js"></script>
+<script src="/js/theme.js"></script>
+<script src="/js/app-layout.js"></script>
+<script src="/js/ui-helpers.js"></script>
+<script src="/js/data-tools.js"></script>
+<script src="/js/moneysevice.js"></script>
+</body>
+</html>

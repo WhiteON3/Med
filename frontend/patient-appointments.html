@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мои записи</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/ui.css">
+  <link rel="stylesheet" href="/css/patient-appointments.css">
+  <script src="/js/vendor-fallbacks.js"></script>
+</head>
+<body data-required-role="patient" data-sidebar-role="patient">
+<div class="layout">
+  <aside class="sidebar"></aside>
+
+  <main class="content">
+    <header class="page-top">
+      <div class="page-title">
+        <h1>Мои записи</h1>
+        <p>Здесь отображаются только ваши приёмы: будущие визиты, история, врач, услуга и статус.</p>
+      </div>
+      <div class="user-pill">
+        <span class="user-avatar" id="userInitials">П</span>
+        <div>
+          <b id="userName">Пациент</b>
+          <span id="userEmail"></span>
+        </div>
+      </div>
+    </header>
+
+    <div class="appointments-toolbar">
+      <label class="search">
+        <i data-lucide="search"></i>
+        <input id="patientAppointmentSearch" type="search" placeholder="Врач, услуга или ID записи">
+      </label>
+      <select id="patientAppointmentDatePreset" aria-label="Фильтр записей по дате">
+        <option value="all">Все даты</option>
+        <option value="today">Сегодня</option>
+        <option value="tomorrow">Завтра</option>
+        <option value="week">Неделя</option>
+        <option value="month">Месяц</option>
+        <option value="year">Год</option>
+        <option value="custom">Период</option>
+      </select>
+      <span data-date-custom hidden>
+        <input id="patientAppointmentDateFrom" type="date" aria-label="Дата с">
+        <input id="patientAppointmentDateTo" type="date" aria-label="Дата по">
+      </span>
+      <select id="patientAppointmentSort" aria-label="Сортировка записей">
+        <option value="date:asc">Дата ↑</option>
+        <option value="date:desc">Дата ↓</option>
+        <option value="doctor:asc">Врач ↑</option>
+        <option value="status:asc">Статус ↑</option>
+      </select>
+      <select id="patientAppointmentStatusFilter" aria-label="Фильтр записей">
+        <option value="all">Все записи</option>
+        <option value="active">Активные</option>
+        <option value="completed">Завершённые</option>
+        <option value="cancelled">Отменённые</option>
+      </select>
+      <button class="btn btn-primary" id="applyPatientAppointmentFilters" type="button">
+        <i data-lucide="filter"></i>
+        Применить
+      </button>
+      <button class="btn btn-secondary" id="resetPatientAppointmentFilters" type="button">
+        <i data-lucide="rotate-ccw"></i>
+        Сбросить
+      </button>
+      <button class="btn btn-primary" id="openBookingBtn" type="button">
+        <i data-lucide="calendar-plus"></i>
+        Записаться на услугу
+      </button>
+      <div id="patientAppointmentFilterChips" class="filter-chips" aria-live="polite"></div>
+    </div>
+
+    <div id="appointmentsLoading" class="loading">Загрузка...</div>
+    <div id="appointmentsError" class="error-state" hidden></div>
+
+    <div id="appointmentsContent" class="appointments-layout" hidden>
+      <section class="card section-card">
+        <div class="section-title">
+          <div>
+            <h2>Будущие записи</h2>
+            <p>Активные и ожидающие визиты</p>
+          </div>
+        </div>
+        <div id="futureAppointments" class="list-stack"></div>
+      </section>
+
+      <section class="card section-card">
+        <div class="section-title">
+          <div>
+            <h2>Прошедшие записи</h2>
+            <p>Завершённые, отменённые или архивные визиты</p>
+          </div>
+        </div>
+        <div id="pastAppointments" class="list-stack"></div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div id="bookingModal" class="modal-backdrop" hidden>
+  <div class="modal card">
+    <div class="modal-header">
+      <div>
+        <h2>Записаться на приём</h2>
+        <p>Выберите услугу, врача, дату и удобное время.</p>
+      </div>
+      <button class="modal-close" id="closeBookingBtn" type="button" aria-label="Закрыть">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <form id="bookingForm" class="booking-form">
+      <div class="booking-grid">
+        <div class="field">
+          <label for="serviceSelect">Услуга</label>
+          <select id="serviceSelect" name="service_id" required></select>
+          <div class="booking-field-note" id="serviceInfo"></div>
+        </div>
+        <div class="field">
+          <label for="doctorSelect">Врач</label>
+          <select id="doctorSelect" name="doctor_id" required disabled></select>
+          <div class="booking-field-note" id="doctorInfo">Сначала выберите услугу</div>
+        </div>
+        <div class="field">
+          <label for="appointmentDate">Дата</label>
+          <input id="appointmentDate" name="date" type="date" required>
+        </div>
+        <div class="field">
+          <label for="appointmentTime">Время</label>
+          <input id="appointmentTime" name="time" type="hidden" required>
+          <div id="appointmentSlots" class="slot-grid" role="group" aria-label="Свободное время">
+            <span class="slot-empty">Сначала выберите врача и дату</span>
+          </div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="appointmentComment">Комментарий</label>
+        <textarea id="appointmentComment" name="comment" placeholder="Например: хочу консультацию"></textarea>
+      </div>
+      <div id="bookingMessage" class="booking-message"></div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="cancelBookingBtn" type="button">Отмена</button>
+        <button class="btn btn-primary" id="bookingSubmitBtn" type="submit" disabled>
+          <i data-lucide="check"></i>
+          Записаться
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="appointmentDetailsModal" class="modal-backdrop" hidden>
+  <div class="modal card appointment-details">
+    <div class="modal-header">
+      <div>
+        <h2>Детали записи</h2>
+        <p>Информация о выбранном приёме.</p>
+      </div>
+      <button class="modal-close" id="closeAppointmentDetailsBtn" type="button" aria-label="Закрыть">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <div id="appointmentDetails" class="details-panel"></div>
+    <div id="appointmentDetailsActions" class="modal-actions"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="/js/authGuard.js"></script>
+<script src="/js/app-settings.js"></script>
+<script src="/js/theme.js"></script>
+<script src="/js/app-layout.js"></script>
+<script src="/js/ui-helpers.js"></script>
+<script src="/js/data-tools.js"></script>
+<script src="/js/patient-appointments.js"></script>
+</body>
+</html>

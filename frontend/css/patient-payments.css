@@ -1,0 +1,153 @@
+.payments-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.payment-stat {
+  min-height: 120px;
+  padding: 18px;
+}
+
+.payment-stat span {
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.payment-stat strong {
+  display: block;
+  margin-top: 12px;
+  color: #0f172a;
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.patient-payment-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.patient-payment-filters select,
+.patient-payment-filters input {
+  min-height: 42px;
+  padding: 0 14px;
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.72);
+  color: #0f172a;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.patient-payment-filters .search {
+  margin: 0;
+}
+
+.patient-payment-filters .filter-chips {
+  justify-content: flex-end;
+}
+
+.payment-row {
+  grid-template-columns: 1.4fr 130px 150px 136px 124px;
+}
+
+.payment-amount {
+  color: #0f172a;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.payment-action {
+  justify-self: end;
+}
+
+.payment-action .btn {
+  height: 36px;
+}
+
+.payment-details h3,
+.payment-confirm h3 {
+  margin: 0 0 12px;
+  color: #0f172a;
+}
+
+.payment-history-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.payment-history-list h3 {
+  margin: 4px 0 0;
+  font-size: 15px;
+}
+
+.payment-history-item {
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.44);
+}
+
+.payment-history-item:last-child {
+  border-bottom: 0;
+}
+
+.payment-history-item span {
+  display: block;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.payment-history-item b {
+  display: block;
+  margin-top: 4px;
+  color: #0f172a;
+  font-size: 13px;
+}
+
+.status-failed,
+.status-badge.failed {
+  color: #dc2626;
+  background: linear-gradient(135deg, #fee2e2, #fff1f2);
+}
+
+.status-refunded,
+.status-badge.refunded {
+  color: #7c3aed;
+  background: linear-gradient(135deg, #ede9fe, #f5f3ff);
+}
+
+html[data-theme] .status-failed,
+html[data-theme] .status-badge.failed {
+  border-color: color-mix(in srgb, var(--app-danger) 24%, transparent);
+  color: #c51f37;
+  background: color-mix(in srgb, var(--app-danger) 12%, white);
+}
+
+html[data-theme] .status-refunded,
+html[data-theme] .status-badge.refunded {
+  border-color: rgba(124, 58, 237, 0.24);
+  color: #7c3aed;
+  background: rgba(124, 58, 237, 0.12);
+}
+
+@media (max-width: 900px) {
+  .payments-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .payment-row {
+    grid-template-columns: 1fr;
+  }
+
+  .payment-action {
+    justify-self: stretch;
+  }
+
+  .payment-action .btn {
+    width: 100%;
+  }
+}

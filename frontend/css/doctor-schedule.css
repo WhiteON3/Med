@@ -1,0 +1,387 @@
+.schedule-panel {
+  overflow: hidden;
+}
+
+.schedule-settings-panel {
+  display: grid;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.settings-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.settings-heading h2,
+.doctor-settings-card h3 {
+  margin: 0;
+  color: #0f172a;
+}
+
+.settings-heading h2 {
+  font-size: 18px;
+  font-weight: 820;
+}
+
+.settings-heading p {
+  margin: 5px 0 0;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.doctor-schedule-settings-form,
+.doctor-settings-card {
+  border: 1px solid rgba(255, 255, 255, 0.54);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.48);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.66);
+}
+
+.doctor-schedule-settings-form {
+  display: grid;
+  grid-template-columns: minmax(170px, 0.7fr) minmax(150px, 0.55fr) minmax(220px, 1fr);
+  gap: 12px;
+  padding: 14px;
+}
+
+.doctor-schedule-settings-form label,
+.doctor-inline-form label {
+  display: grid;
+  gap: 6px;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.doctor-schedule-settings-form input,
+.doctor-schedule-settings-form select,
+.doctor-inline-form input,
+.doctor-inline-form select {
+  width: 100%;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.78);
+  color: #0f172a;
+  font-size: 13px;
+  font-weight: 720;
+}
+
+.doctor-week-grid {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 8px;
+}
+
+.doctor-week-row {
+  display: grid;
+  grid-template-columns: minmax(160px, 1fr) 132px 132px;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 8px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.doctor-check {
+  display: inline-flex !important;
+  grid-template-columns: none !important;
+  align-items: center;
+  gap: 8px !important;
+  margin: 0;
+}
+
+.doctor-check input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+}
+
+.settings-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.doctor-settings-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.doctor-settings-card {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding: 14px;
+}
+
+.doctor-settings-card h3 {
+  font-size: 15px;
+  font-weight: 820;
+}
+
+.doctor-inline-form {
+  display: grid;
+  gap: 8px;
+}
+
+.doctor-chip-list {
+  display: grid;
+  gap: 8px;
+}
+
+.doctor-chip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 8px;
+  align-items: center;
+  min-height: 58px;
+  padding: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.52);
+}
+
+.doctor-chip span,
+.doctor-chip small {
+  overflow: hidden;
+  color: #64748b;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.doctor-chip b {
+  overflow: hidden;
+  color: #0f172a;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.doctor-chip .icon-btn {
+  grid-row: 1 / span 3;
+  grid-column: 2;
+  width: 34px;
+  height: 34px;
+}
+
+.doctor-empty-mini {
+  min-height: 48px;
+  display: grid;
+  place-items: center;
+  border: 1px dashed rgba(148, 163, 184, 0.35);
+  border-radius: 14px;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 760;
+  text-align: center;
+}
+
+.doctor-settings-conflicts {
+  display: grid;
+  gap: 5px;
+  padding: 12px 14px;
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  border-radius: 16px;
+  background: rgba(254, 243, 199, 0.72);
+  color: #92400e;
+}
+
+.doctor-settings-conflicts b {
+  font-size: 13px;
+}
+
+.doctor-settings-conflicts span {
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.doctor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.doctor-actions select,
+.doctor-actions input[type="date"],
+.doctor-actions input[type="search"] {
+  min-height: 42px;
+  padding: 0 14px;
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.72);
+  color: #0f172a;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.doctor-actions .search {
+  margin: 0;
+}
+
+.doctor-actions [data-date-custom] {
+  display: inline-flex;
+  gap: 8px;
+}
+
+.schedule-header,
+.schedule-row {
+  display: grid;
+  grid-template-columns: 88px minmax(150px, 1.15fr) minmax(140px, 1fr) 112px minmax(160px, 1.2fr) 148px;
+  align-items: center;
+  gap: 12px;
+}
+
+.schedule-header {
+  min-height: 42px;
+  padding: 0 14px 10px;
+}
+
+.schedule-date-group {
+  display: grid;
+  gap: 10px;
+}
+
+.schedule-date-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  min-height: 32px;
+  margin: 12px 0 2px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 999px;
+  color: #16a34a;
+  background: rgba(220, 252, 231, 0.72);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.schedule-row {
+  min-height: 70px;
+  padding: 12px 14px;
+}
+
+.schedule-time {
+  color: #16a34a;
+  font-size: 18px;
+  font-weight: 820;
+}
+
+.schedule-cell {
+  min-width: 0;
+}
+
+.schedule-cell b {
+  display: block;
+  overflow: hidden;
+  color: #111827;
+  font-size: 14px;
+  font-weight: 780;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.schedule-cell span,
+.schedule-comment {
+  display: block;
+  overflow: hidden;
+  margin-top: 3px;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.schedule-action {
+  justify-self: end;
+  display: grid;
+  gap: 7px;
+}
+
+.schedule-action .btn {
+  width: 100%;
+  min-height: 32px;
+  padding-inline: 10px;
+  font-size: 12px;
+}
+
+.doctor-appointment-modal {
+  display: grid;
+  gap: 14px;
+  width: min(720px, calc(100vw - 28px));
+}
+
+.doctor-appointment-modal .booking-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.doctor-appointment-modal label {
+  display: grid;
+  gap: 7px;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 760;
+}
+
+.doctor-appointment-modal textarea {
+  resize: vertical;
+}
+
+.form-message {
+  min-height: 18px;
+  color: #b91c1c;
+  font-size: 13px;
+  font-weight: 780;
+}
+
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+@media (max-width: 1080px) {
+  .settings-heading {
+    flex-direction: column;
+  }
+
+  .doctor-schedule-settings-form,
+  .doctor-settings-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .schedule-header {
+    display: none;
+  }
+
+  .schedule-row,
+  .doctor-week-row {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .schedule-action {
+    justify-self: stretch;
+  }
+
+  .doctor-appointment-modal .booking-grid {
+    grid-template-columns: 1fr;
+  }
+}

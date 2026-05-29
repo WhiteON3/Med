@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Профиль пациента</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/ui.css">
+  <link rel="stylesheet" href="/css/patient-profile.css">
+  <script src="/js/vendor-fallbacks.js"></script>
+</head>
+<body data-required-role="patient" data-sidebar-role="patient">
+<div class="layout">
+  <aside class="sidebar"></aside>
+
+  <main class="content">
+    <header class="page-top">
+      <div class="page-title">
+        <h1>Профиль</h1>
+        <p>Ваши контактные, медицинские данные и статистика посещений.</p>
+      </div>
+      <div class="user-pill">
+        <span class="user-avatar" id="userInitials">П</span>
+        <div>
+          <b id="userName">Пациент</b>
+          <span id="userEmail"></span>
+        </div>
+      </div>
+    </header>
+
+    <div class="profile-actions">
+      <a class="btn btn-secondary" href="/patient-medical-card.html">
+        <i data-lucide="clipboard-list"></i>
+        Моя медицинская карта
+      </a>
+      <button class="btn btn-primary" id="openEditProfileBtn" type="button">
+        <i data-lucide="pencil"></i>
+        Редактировать профиль
+      </button>
+    </div>
+
+    <div id="profileLoading" class="loading">Загрузка...</div>
+    <div id="profileError" class="error-state" hidden></div>
+
+    <div id="profileContent" class="profile-grid" hidden>
+      <section class="card profile-card">
+        <h2>Основная информация</h2>
+        <div class="profile-field">
+          <span>Имя</span>
+          <b id="profileFirstName">—</b>
+        </div>
+        <div class="profile-field">
+          <span>Фамилия</span>
+          <b id="profileLastName">—</b>
+        </div>
+        <div class="profile-field">
+          <span>ФИО</span>
+          <b id="profileName">—</b>
+        </div>
+        <div class="profile-field">
+          <span>Дата рождения</span>
+          <b id="profileDateOfBirth">—</b>
+        </div>
+        <div class="profile-field">
+          <span>Возраст</span>
+          <b id="profileAge">—</b>
+        </div>
+        <div class="profile-field">
+          <span>Дата регистрации</span>
+          <b id="profileCreatedAt">—</b>
+        </div>
+      </section>
+
+      <section class="card profile-card">
+        <h2>Контакты</h2>
+        <div class="profile-field">
+          <span>Email</span>
+          <b id="profileEmail">—</b>
+        </div>
+        <div class="profile-field">
+          <span>Телефон</span>
+          <b id="profilePhone">—</b>
+        </div>
+        <div class="profile-field">
+          <span>Роль</span>
+          <b id="profileRole">—</b>
+        </div>
+      </section>
+
+      <section class="card profile-card">
+        <h2>Медицинская информация</h2>
+        <div class="profile-field">
+          <span>Диагноз</span>
+          <b id="profileDiagnosis">—</b>
+        </div>
+        <div class="profile-field profile-notes">
+          <span>Заметки</span>
+          <b id="profileNotes">—</b>
+        </div>
+      </section>
+
+      <section class="card profile-card">
+        <h2>Статистика посещений</h2>
+        <div class="profile-field">
+          <span>Всего посещений</span>
+          <b id="profileVisits">0</b>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div id="editProfileModal" class="modal-backdrop" hidden>
+  <div class="modal card">
+    <div class="modal-header">
+      <div>
+        <h2>Редактировать профиль</h2>
+        <p>Имя и фамилия недоступны для самостоятельного изменения.</p>
+      </div>
+      <button class="modal-close" id="closeEditProfileBtn" type="button" aria-label="Закрыть">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <form id="editProfileForm" class="edit-profile-form">
+      <div class="field">
+        <label for="editFirstName">Имя</label>
+        <input id="editFirstName" name="first_name" type="text" readonly>
+      </div>
+      <div class="field">
+        <label for="editLastName">Фамилия</label>
+        <input id="editLastName" name="last_name" type="text" readonly>
+      </div>
+      <div class="field">
+        <label for="editDateOfBirth">Дата рождения</label>
+        <input id="editDateOfBirth" name="date_of_birth" type="date" readonly>
+      </div>
+      <div class="field">
+        <label for="editEmail">Email</label>
+        <input id="editEmail" name="email" type="email" required>
+      </div>
+      <div class="field">
+        <label for="editPhone">Телефон</label>
+        <input id="editPhone" name="phone" type="tel">
+      </div>
+      <div id="editProfileMessage" class="edit-profile-message"></div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="cancelEditProfileBtn" type="button">Отмена</button>
+        <button class="btn btn-primary" type="submit">
+          <i data-lucide="save"></i>
+          Сохранить
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="/js/authGuard.js"></script>
+<script src="/js/app-settings.js"></script>
+<script src="/js/theme.js"></script>
+<script src="/js/app-layout.js"></script>
+<script src="/js/ui-helpers.js"></script>
+<script src="/js/patient-profile.js"></script>
+</body>
+</html>

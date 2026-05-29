@@ -1,0 +1,140 @@
+.dashboard-hero {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.welcome-card {
+  min-height: 210px;
+  padding: 26px;
+}
+
+.welcome-card h2 {
+  max-width: 680px;
+  margin: 0;
+  color: #0f172a;
+  font-size: clamp(30px, 5vw, 52px);
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.welcome-card p {
+  max-width: 540px;
+  margin: 14px 0 0;
+  color: #64748b;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.welcome-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.next-card {
+  display: grid;
+  align-content: space-between;
+  min-height: 210px;
+  padding: 22px;
+}
+
+.next-card h2 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 20px;
+}
+
+.nearest-appointment {
+  display: grid;
+  gap: 8px;
+}
+
+.nearest-date {
+  color: #0f172a;
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.nearest-meta {
+  display: grid;
+  gap: 5px;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  min-height: 136px;
+  padding: 20px;
+}
+
+.stat-card span {
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.stat-card strong {
+  display: block;
+  margin-top: 12px;
+  color: #0f172a;
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.quick-actions-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.quick-action {
+  display: grid;
+  align-items: start;
+  gap: 12px;
+  min-height: 150px;
+  padding: 18px;
+}
+
+.quick-action svg {
+  width: 24px;
+  height: 24px;
+  color: #16a34a;
+}
+
+.quick-action b {
+  color: #0f172a;
+  font-size: 15px;
+}
+
+.quick-action span {
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+@media (max-width: 1100px) {
+  .dashboard-hero,
+  .stats-grid,
+  .quick-actions-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .dashboard-hero,
+  .stats-grid,
+  .quick-actions-grid {
+    grid-template-columns: 1fr;
+  }
+}

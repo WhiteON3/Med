@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Настройки</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+  <link rel="stylesheet" href="/css/ui.css">
+  <link rel="stylesheet" href="/css/seting.css">
+  <script src="/js/vendor-fallbacks.js"></script>
+</head>
+
+<body class="settings-page" data-required-role="admin" data-sidebar-role="admin">
+<div class="layout">
+  <aside class="sidebar"></aside>
+
+  <main class="main page active" id="pageContent">
+    <header class="topbar">
+      <div class="top-right">
+        <div class="user">
+          <span class="user-avatar" id="adminInitials">А</span>
+          <div>
+            <b id="userName">Администратор</b>
+            <span id="userEmail"></span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="page-header">
+      <div>
+        <h1>Настройки системы</h1>
+        <p>Профиль администратора, роли, клиника, рабочее время и доступы.</p>
+      </div>
+    </section>
+
+    <div id="settingsLoading" class="loading">Загрузка настроек...</div>
+    <div id="settingsError" class="error-state" hidden></div>
+
+    <section class="settings-grid" id="settingsContent" hidden>
+      <form class="card settings-card" id="adminProfileForm">
+        <div class="settings-card-header">
+          <div>
+            <h3>Профиль администратора</h3>
+            <p>Имя и фамилия недоступны для самостоятельного изменения.</p>
+          </div>
+          <i data-lucide="user-cog"></i>
+        </div>
+
+        <div class="settings-fields">
+          <label>
+            Имя
+            <input id="adminFirstName" type="text" readonly>
+          </label>
+          <label>
+            Фамилия
+            <input id="adminLastName" type="text" readonly>
+          </label>
+          <label>
+            Дата рождения
+            <input id="adminDateOfBirth" type="date" readonly>
+          </label>
+          <label>
+            Роль
+            <input id="adminRole" type="text" readonly>
+          </label>
+          <label>
+            Email
+            <input id="adminEmail" type="email" required>
+          </label>
+          <label>
+            Телефон
+            <input id="adminPhone" type="tel">
+          </label>
+        </div>
+
+        <div class="settings-actions">
+          <button class="btn btn-primary" type="submit">
+            <i data-lucide="save"></i>
+            Сохранить профиль
+          </button>
+        </div>
+        <div id="adminProfileMessage" class="settings-message"></div>
+      </form>
+
+      <form class="card settings-card" id="passwordForm">
+        <div class="settings-card-header">
+          <div>
+            <h3>Смена пароля</h3>
+            <p>Новый пароль сохраняется в зашифрованном виде.</p>
+          </div>
+          <i data-lucide="key-round"></i>
+        </div>
+
+        <div class="settings-fields one-column">
+          <label>
+            Текущий пароль
+            <input id="currentPassword" type="password" autocomplete="current-password" required>
+          </label>
+          <label>
+            Новый пароль
+            <input id="newPassword" type="password" autocomplete="new-password" minlength="6" required>
+          </label>
+          <label>
+            Повтор нового пароля
+            <input id="confirmPassword" type="password" autocomplete="new-password" minlength="6" required>
+          </label>
+        </div>
+
+        <div class="settings-actions">
+          <button class="btn btn-primary" type="submit">
+            <i data-lucide="check"></i>
+            Изменить пароль
+          </button>
+        </div>
+        <div id="passwordMessage" class="settings-message"></div>
+      </form>
+
+      <form class="card settings-card settings-wide" id="clinicSettingsForm">
+        <div class="settings-card-header">
+          <div>
+            <h3>Настройки клиники</h3>
+            <p>Данные сохраняются в PostgreSQL и загружаются при открытии страницы.</p>
+          </div>
+          <i data-lucide="building-2"></i>
+        </div>
+
+        <div class="settings-subhead">
+          <h3>Основные данные</h3>
+        </div>
+        <div class="settings-fields">
+          <label>
+            Название клиники
+            <input id="clinicName" type="text" maxlength="80" required>
+          </label>
+          <label>
+            Подпись в меню
+            <input id="clinicSubtitle" type="text" maxlength="80" required>
+          </label>
+          <label class="settings-span-2">
+            Описание клиники
+            <textarea id="clinicDescription" rows="3"></textarea>
+          </label>
+          <label>
+            Телефон
+            <input id="clinicPhone" type="tel">
+          </label>
+          <label>
+            Email
+            <input id="clinicEmail" type="email">
+          </label>
+          <label>
+            Адрес
+            <input id="clinicAddress" type="text">
+          </label>
+          <label>
+            Сайт
+            <input id="clinicSite" type="url">
+          </label>
+        </div>
+
+        <div class="settings-subhead">
+          <h3>Рабочее время</h3>
+        </div>
+        <div class="settings-fields">
+          <label>
+            Начало рабочего дня
+            <input id="workdayStart" type="time" required>
+          </label>
+          <label>
+            Конец рабочего дня
+            <input id="workdayEnd" type="time" required>
+          </label>
+          <fieldset class="settings-fieldset settings-span-2">
+            <legend>Рабочие дни недели</legend>
+            <div class="checkbox-grid" id="workingDaysGroup">
+              <label><input type="checkbox" value="mon"> Пн</label>
+              <label><input type="checkbox" value="tue"> Вт</label>
+              <label><input type="checkbox" value="wed"> Ср</label>
+              <label><input type="checkbox" value="thu"> Чт</label>
+              <label><input type="checkbox" value="fri"> Пт</label>
+              <label><input type="checkbox" value="sat"> Сб</label>
+              <label><input type="checkbox" value="sun"> Вс</label>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="settings-subhead">
+          <h3>Внешний вид</h3>
+        </div>
+        <div class="settings-fields">
+          <label>
+            Тема
+            <select id="themeSelect">
+              <option value="light">Светлая</option>
+              <option value="dark">Тёмная</option>
+            </select>
+          </label>
+          <label>
+            Акцент
+            <input id="accentInput" type="color">
+          </label>
+          <label>
+            Валюта
+            <select id="currencySelect">
+              <option value="RUB">RUB</option>
+              <option value="USD">USD</option>
+              <option value="EUR">EUR</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="settings-subhead">
+          <h3>Уведомления</h3>
+        </div>
+        <fieldset class="settings-fieldset">
+          <legend>Каналы и напоминания</legend>
+          <div class="checkbox-grid">
+            <label><input id="notificationsEnabled" type="checkbox"> Уведомления включены</label>
+            <label><input id="emailNotifications" type="checkbox"> Email-уведомления</label>
+            <label><input id="smsNotifications" type="checkbox"> SMS-уведомления</label>
+            <label><input id="appointmentReminders" type="checkbox"> Напоминания о записи</label>
+          </div>
+        </fieldset>
+
+        <div class="settings-subhead">
+          <h3>Доступы</h3>
+        </div>
+        <fieldset class="settings-fieldset">
+          <legend>Правила ролей</legend>
+          <div class="checkbox-grid">
+            <label><input id="patientSelfBooking" type="checkbox"> Пациент может сам записываться</label>
+            <label><input id="patientCanCancel" type="checkbox"> Пациент может отменять запись</label>
+            <label><input id="doctorCanComplete" type="checkbox"> Врач может завершать приём</label>
+            <label><input id="strictRoleCheck" type="checkbox"> Строгая проверка ролей включена</label>
+          </div>
+        </fieldset>
+
+        <div class="settings-actions">
+          <button class="btn btn-primary" type="submit">
+            <i data-lucide="save"></i>
+            Сохранить настройки
+          </button>
+        </div>
+        <div id="clinicMessage" class="settings-message"></div>
+      </form>
+
+      <section class="card settings-card settings-wide">
+        <div class="settings-card-header">
+          <div>
+            <h3>Управление ролями</h3>
+            <p>При смене роли профиль пациента или врача создаётся автоматически.</p>
+          </div>
+          <i data-lucide="shield-check"></i>
+        </div>
+
+        <div class="roles-table" id="usersTable"></div>
+        <div id="rolesMessage" class="settings-message"></div>
+      </section>
+    </section>
+  </main>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="/js/authGuard.js"></script>
+<script src="/js/app-settings.js"></script>
+<script src="/js/theme.js"></script>
+<script src="/js/app-layout.js"></script>
+<script src="/js/ui-helpers.js"></script>
+<script src="/js/seting.js"></script>
+</body>
+</html>

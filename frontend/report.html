@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Отчёты</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+  <link rel="stylesheet" href="/css/ui.css">
+  <link rel="stylesheet" href="/css/report.css">
+    <script src="/js/vendor-fallbacks.js"></script>
+</head>
+
+<body class="report-page" data-required-role="admin" data-sidebar-role="admin">
+<div class="layout">
+  <aside class="sidebar"></aside>
+
+  <main class="main page active" id="pageContent">
+    <header class="topbar">
+      <div class="top-right">
+        <div class="user">
+          <img src="/avatar.svg" alt="">
+          <div>
+            <b id="userName">Администратор</b>
+            <span id="userEmail"></span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="page-header">
+      <div>
+        <h1>Отчёты</h1>
+        <p>Аналитика пациентов, услуг и платежей</p>
+      </div>
+
+      <button id="refreshReport" class="btn btn-primary" type="button">
+        <i data-lucide="refresh-cw"></i>
+        Обновить
+      </button>
+    </section>
+
+    <section class="report-metrics">
+      <div class="card metric-card">
+        <div class="metric-icon green"><i data-lucide="users"></i></div>
+        <div><span>Пациенты</span><b id="patientsCount">0</b></div>
+      </div>
+      <div class="card metric-card">
+        <div class="metric-icon blue"><i data-lucide="user-check"></i></div>
+        <div><span>Врачи</span><b id="doctorsCount">0</b></div>
+      </div>
+      <div class="card metric-card">
+        <div class="metric-icon purple"><i data-lucide="calendar"></i></div>
+        <div><span>Всего записей</span><b id="appointmentsCount">0</b></div>
+      </div>
+      <div class="card metric-card">
+        <div class="metric-icon orange"><i data-lucide="calendar-days"></i></div>
+        <div><span>Записей сегодня</span><b id="todayAppointmentsCount">0</b></div>
+      </div>
+    </section>
+
+    <section class="report-charts-grid">
+      <div class="card report-panel report-chart-panel">
+        <div class="panel-header">
+          <div>
+            <h3>Доход</h3>
+            <p>Оплаченные платежи по месяцам</p>
+          </div>
+          <i data-lucide="trending-up"></i>
+        </div>
+        <canvas id="reportRevenueChart"></canvas>
+      </div>
+
+      <div class="card report-panel report-chart-panel">
+        <div class="panel-header">
+          <div>
+            <h3>Пациенты</h3>
+            <p>Новые пациенты по месяцам</p>
+          </div>
+          <i data-lucide="users"></i>
+        </div>
+        <canvas id="reportPatientsChart"></canvas>
+      </div>
+
+      <div class="card report-panel report-chart-panel">
+        <div class="panel-header">
+          <div>
+            <h3>Популярные услуги</h3>
+            <p>Записи по услугам</p>
+          </div>
+          <i data-lucide="activity"></i>
+        </div>
+        <canvas id="reportServicesChart"></canvas>
+      </div>
+
+      <div class="card report-panel report-chart-panel">
+        <div class="panel-header">
+          <div>
+            <h3>Врачи</h3>
+            <p>Распределение по специализациям</p>
+          </div>
+          <i data-lucide="stethoscope"></i>
+        </div>
+        <canvas id="reportDoctorsChart"></canvas>
+      </div>
+
+      <div class="card report-panel report-chart-panel">
+        <div class="panel-header">
+          <div>
+            <h3>Записи</h3>
+            <p>Активные, завершённые и отменённые</p>
+          </div>
+          <i data-lucide="calendar-check"></i>
+        </div>
+        <canvas id="reportAppointmentsChart"></canvas>
+      </div>
+
+      <div class="card report-panel report-chart-panel">
+        <div class="panel-header">
+          <div>
+            <h3>Платежи</h3>
+            <p>Статусы счетов</p>
+          </div>
+          <i data-lucide="pie-chart"></i>
+        </div>
+        <canvas id="reportPaymentsChart"></canvas>
+      </div>
+    </section>
+
+    <section class="report-grid">
+      <div class="card report-panel revenue-panel">
+        <div class="panel-header">
+          <div>
+            <h3>Финансы</h3>
+          <p>Выручка и неоплаченные платежи</p>
+          </div>
+          <i data-lucide="wallet"></i>
+        </div>
+
+        <div class="finance-row">
+          <span>Оплачено</span>
+          <b id="revenueCount">0 ₽</b>
+        </div>
+        <div class="finance-row">
+          <span>Неоплаченные платежи</span>
+          <b id="pendingCount">0</b>
+        </div>
+        <div class="finance-visual">
+          <canvas id="reportFinanceChart" aria-label="Оплачено и ожидает оплаты"></canvas>
+          <div>
+            <span>Оплачено</span>
+            <strong id="paidPercentLabel">0%</strong>
+          </div>
+        </div>
+        <div class="bar">
+          <div id="paidBar"></div>
+        </div>
+      </div>
+
+      <div class="card report-panel">
+        <div class="panel-header">
+          <div>
+            <h3>Статусы платежей</h3>
+            <p>Доля оплаченных счетов</p>
+          </div>
+          <i data-lucide="pie-chart"></i>
+        </div>
+
+        <div class="status-breakdown">
+          <div><span class="dot paid"></span>Оплачено <b id="paidCount">0</b></div>
+          <div><span class="dot pending"></span>Ожидает <b id="pendingPaymentsCount">0</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card report-panel recent-panel">
+      <div class="panel-header">
+        <div>
+          <h3>Последние платежи</h3>
+          <p>Данные берутся из раздела «Платежи»</p>
+        </div>
+      </div>
+
+      <div id="recentPayments" class="recent-list"></div>
+    </section>
+  </main>
+</div>
+
+<script src="/js/authGuard.js"></script>
+<script src="/js/app-settings.js"></script>
+<script src="/js/theme.js"></script>
+<script src="/js/app-layout.js"></script>
+<script src="/js/ui-helpers.js"></script>
+<script src="/js/charts-theme.js"></script>
+<script src="/js/report.js"></script>
+</body>
+</html>

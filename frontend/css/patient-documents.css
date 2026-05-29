@@ -1,0 +1,9 @@
+@import url("/css/documents.css");
+
+.patient-documents-page .documents-panel {
+  padding: 18px;
+}
+
+.patient-documents-page .documents-actions-bar {
+  justify-content: flex-start;
+}

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Документы</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/ui.css">
+  <link rel="stylesheet" href="/css/documents.css">
+  <script src="/js/vendor-fallbacks.js"></script>
+</head>
+<body class="documents-page" data-required-role="admin" data-sidebar-role="admin">
+<div class="layout">
+  <aside class="sidebar"></aside>
+
+  <main class="main page active" id="pageContent">
+    <header class="topbar">
+      <div class="top-right">
+        <div class="user">
+          <img src="/avatar.svg" alt="">
+          <div>
+            <b id="userName">Администратор</b>
+            <span id="userEmail"></span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="page-header">
+      <div>
+        <h1>Документы</h1>
+        <p>Выписки, справки и заключения врачей по пациентам клиники</p>
+      </div>
+      <div class="documents-actions-bar">
+        <button class="btn btn-primary" id="createDocumentBtn" type="button">
+          <i data-lucide="file-plus-2"></i>
+          Создать документ
+        </button>
+      </div>
+    </section>
+
+    <section class="documents-filters" aria-label="Фильтры документов">
+      <div class="search">
+        <i data-lucide="search"></i>
+        <input id="documentsSearch" placeholder="Пациент, врач или заголовок">
+      </div>
+      <select id="documentsTypeFilter" class="documents-filter-control">
+        <option value="">Все типы</option>
+        <option value="patient_extract">Выписка пациента</option>
+        <option value="medical_certificate">Медицинская справка</option>
+        <option value="doctor_conclusion">Заключение врача</option>
+      </select>
+      <select id="documentsStatusFilter" class="documents-filter-control">
+        <option value="">Все статусы</option>
+        <option value="draft">Черновик</option>
+        <option value="issued">Выдан</option>
+        <option value="cancelled">Отменён</option>
+      </select>
+      <div class="documents-date-range">
+        <input id="documentsDateFrom" type="date" aria-label="Дата от">
+        <span>—</span>
+        <input id="documentsDateTo" type="date" aria-label="Дата до">
+      </div>
+    </section>
+
+    <section class="card documents-panel">
+      <div class="documents-table-header">
+        <span>Документ</span>
+        <span>Пациент</span>
+        <span>Врач</span>
+        <span>Дата</span>
+        <span>Статус</span>
+        <span>Действия</span>
+      </div>
+      <div class="table-body documents-list" id="documentsList"></div>
+      <div id="documentsEmpty" class="empty-state" hidden></div>
+    </section>
+  </main>
+</div>
+
+<div id="printArea" hidden></div>
+
+<script src="/js/authGuard.js"></script>
+<script src="/js/app-settings.js"></script>
+<script src="/js/theme.js"></script>
+<script src="/js/app-layout.js"></script>
+<script src="/js/ui-helpers.js"></script>
+<script src="/js/documents-ui.js"></script>
+<script src="/js/documents.js"></script>
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Medical Dashboard</title>
+
+  <link rel="stylesheet" href="test.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <h2 class="logo">WHITE-ONE</h2>
+
+  <nav>
+    <ul>
+      <li class="active"><i data-lucide="home"></i><span>Dashboard</span></li>
+      <li><i data-lucide="calendar"></i><span>Appointment</span></li>
+      <li><i data-lucide="users"></i><span>Patients</span></li>
+      <li><i data-lucide="stethoscope"></i><span>Doctors</span></li>
+      <li><i data-lucide="briefcase"></i><span>Employees</span></li>
+      <li><i data-lucide="settings"></i><span>Settings</span></li>
+      <li><i data-lucide="more-horizontal"></i><span>More</span></li>
+    </ul>
+  </nav>
+</aside>
+
+<!-- MAIN -->
+<main>
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <input type="text" placeholder="Search...">
+
+    <div class="icons">
+      <div class="icon-wrapper">
+        <i data-lucide="bell"></i>
+        <span></span>
+      </div>
+
+      <i data-lucide="message-circle"></i>
+      <i data-lucide="settings"></i>
+
+      <img src="https://i.pravatar.cc/40" class="avatar">
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="greeting">
+
+    <div class="hero-left">
+      <h1>Good morning Olivia</h1>
+      <p class="subtitle">Here’s what’s happening with your clinic today</p>
+    </div>
+
+    <div class="actions">
+
+      <button class="btn ghost glow">
+        + New Report
+      </button>
+
+      <div class="date">
+        8–12 December
+      </div>
+
+      <button class="btn primary glow">
+        Export
+      </button>
+
+    </div>
+
+  </section>
+
+  <!-- CARDS -->
+  <section class="cards">
+
+    <div class="card">
+      <h3>748,839</h3>
+      <p>Overall Visitor</p>
+      <span class="green">+24.8%</span>
+    </div>
+
+    <div class="card">
+      <h3>8,738</h3>
+      <p>Total patient</p>
+      <span class="red">-18.2%</span>
+    </div>
+
+    <div class="card">
+      <h3>683</h3>
+      <p>Surgery</p>
+      <span class="red">-14.9%</span>
+    </div>
+
+    <div class="card">
+      <h3>285</h3>
+      <p>Overall Room</p>
+      <span class="green">+20.1%</span>
+    </div>
+
+  </section>
+
+  <!-- CHARTS -->
+  <section class="grid-2">
+
+    <div class="card big">
+      <div class="card-header">
+        <h3>Patient Status</h3>
+        <span>Monthly</span>
+      </div>
+
+      <h2>421,748</h2>
+      <canvas id="barChart"></canvas>
+    </div>
+
+    <div class="card big">
+      <div class="card-header">
+        <h3>Total Visitors</h3>
+        <span>Monthly</span>
+      </div>
+
+      <h2>83,842</h2>
+      <canvas id="donutChart"></canvas>
+
+      <ul class="legend">
+        <li><span class="dot green"></span> Male 56%</li>
+        <li><span class="dot yellow"></span> Female 44%</li>
+        <li><span class="dot gray"></span> Children 24%</li>
+      </ul>
+    </div>
+
+  </section>
+
+</main>
+
+<!-- RIGHT PANEL -->
+<aside class="right-panel">
+
+  <div class="panel-header">
+    <h3>Doctor's Schedule</h3>
+    <span class="see-all">See all (16)</span>
+  </div>
+
+  <div class="doctor-list">
+
+    <div class="doctor-item">
+      <img src="https://i.pravatar.cc/40?img=1">
+      <div class="info">
+        <p class="name">Dr. Jane Cooper</p>
+        <span>Cardiology</span>
+      </div>
+      <span class="badge green">Available</span>
+    </div>
+
+    <div class="doctor-item">
+      <img src="https://i.pravatar.cc/40?img=2">
+      <div class="info">
+        <p class="name">Dr. Wade Warren</p>
+        <span>Neurology</span>
+      </div>
+      <span class="badge green">Available</span>
+    </div>
+
+    <div class="doctor-item">
+      <img src="https://i.pravatar.cc/40?img=3">
+      <div class="info">
+        <p class="name">Dr. Robert Fox</p>
+        <span>Oncology</span>
+      </div>
+      <span class="badge green">Available</span>
+    </div>
+
+    <div class="doctor-item">
+      <img src="https://i.pravatar.cc/40?img=4">
+      <div class="info">
+        <p class="name">Dr. Albert Flores</p>
+        <span>Orthopedics</span>
+      </div>
+      <span class="badge yellow">Unavailable</span>
+    </div>
+
+  </div>
+
+  <div class="panel-header">
+    <h3>Today Patient's</h3>
+    <span class="see-all">See all (24)</span>
+  </div>
+
+  <div class="patient-grid">
+
+    <div class="patient-card">
+      <div class="time">11.30 AM</div>
+      <img src="https://i.pravatar.cc/40?img=5">
+      <p>Sarah Lee</p>
+    </div>
+
+    <div class="patient-card">
+      <div class="time">11.45 AM</div>
+      <img src="https://i.pravatar.cc/40?img=6">
+      <p>John Max</p>
+    </div>
+
+    <div class="patient-card">
+      <div class="time">12.15 PM</div>
+      <img src="https://i.pravatar.cc/40?img=7">
+      <p>Anna Hope</p>
+    </div>
+
+    <div class="patient-card">
+      <div class="time">01.30 PM</div>
+      <img src="https://i.pravatar.cc/40?img=8">
+      <p>Jake Cole</p>
+    </div>
+
+  </div>
+
+  <div class="promo">
+    <h3>Upgrade your plan</h3>
+    <button>Go Premium</button>
+  </div>
+
+</aside>
+
+<!-- ICONS -->
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<!-- JS -->
+<script src="test.js"></script>
+
+</body>
+</html>

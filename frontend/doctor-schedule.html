@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Моё расписание</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/ui.css">
+  <link rel="stylesheet" href="/css/doctor-schedule.css">
+  <link rel="stylesheet" href="/css/medical-card.css">
+  <script src="/js/vendor-fallbacks.js"></script>
+</head>
+<body class="doctor-page doctor-schedule-page" data-required-role="doctor" data-sidebar-role="doctor">
+  <div class="layout">
+    <aside class="sidebar"></aside>
+
+    <main class="main doctor-main page active" id="pageContent">
+      <header class="topbar doctor-topbar">
+        <div class="top-right">
+          <div class="user">
+            <div class="doctor-avatar" id="doctorInitials">Д</div>
+            <div>
+              <b id="userName">Врач</b>
+              <span id="userEmail"></span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="page-header doctor-hero">
+        <div>
+          <h1>Моё расписание</h1>
+          <p>Записи врача с пациентом, услугой, статусом и комментарием.</p>
+        </div>
+        <div class="doctor-actions">
+          <label class="search">
+            <i data-lucide="search"></i>
+            <input id="doctorScheduleSearch" type="search" placeholder="Пациент, услуга или ID">
+          </label>
+          <select id="doctorScheduleDatePreset" aria-label="Фильтр расписания по дате">
+            <option value="all">Все даты</option>
+            <option value="today">Сегодня</option>
+            <option value="tomorrow">Завтра</option>
+            <option value="week">Неделя</option>
+            <option value="month">Месяц</option>
+            <option value="year">Год</option>
+            <option value="custom">Период</option>
+          </select>
+          <span data-date-custom hidden>
+            <input id="doctorScheduleDateFrom" type="date" aria-label="Дата с">
+            <input id="doctorScheduleDateTo" type="date" aria-label="Дата по">
+          </span>
+          <select id="doctorScheduleSort" aria-label="Сортировка расписания">
+            <option value="date:asc">Дата ↑</option>
+            <option value="date:desc">Дата ↓</option>
+            <option value="patient:asc">Пациент ↑</option>
+            <option value="status:asc">Статус ↑</option>
+          </select>
+          <select id="doctorScheduleStatusFilter" aria-label="Фильтр расписания">
+            <option value="all">Все статусы</option>
+            <option value="active">Активные</option>
+            <option value="completed">Завершённые</option>
+            <option value="cancelled">Отменённые</option>
+          </select>
+          <button class="btn btn-primary" id="applyDoctorScheduleFilters" type="button">
+            <i data-lucide="filter"></i>
+            Применить
+          </button>
+          <button class="btn btn-secondary" id="resetDoctorScheduleFilters" type="button">
+            <i data-lucide="rotate-ccw"></i>
+            Сбросить
+          </button>
+          <button class="btn btn-primary" id="openDoctorAppointmentBtn" type="button">
+            <i data-lucide="calendar-plus"></i>
+            Новая запись
+          </button>
+          <a class="btn btn-secondary" href="/doctor-patients.html">
+            <i data-lucide="users"></i>
+            Мои пациенты
+          </a>
+          <a class="btn btn-secondary" href="/doctor-profile.html">
+            <i data-lucide="user"></i>
+            Профиль
+          </a>
+          <div id="doctorScheduleFilterChips" class="filter-chips" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="card doctor-panel schedule-settings-panel" id="doctorScheduleSettings">
+        <div class="loading">Загрузка настроек расписания...</div>
+      </section>
+
+      <section class="card doctor-panel table schedule-panel">
+        <div class="table-header schedule-header">
+          <span><button class="sort-btn" type="button" data-sort="date">Время <span data-sort-icon>↕</span></button></span>
+          <span><button class="sort-btn" type="button" data-sort="patient">Пациент <span data-sort-icon>↕</span></button></span>
+          <span><button class="sort-btn" type="button" data-sort="service">Услуга <span data-sort-icon>↕</span></button></span>
+          <span><button class="sort-btn" type="button" data-sort="status">Статус <span data-sort-icon>↕</span></button></span>
+          <span>Комментарий</span>
+          <span>Действие</span>
+        </div>
+        <div class="table-body schedule-groups" id="doctorSchedule"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="doctorAppointmentModal" class="modal-backdrop" hidden>
+    <form class="modal card doctor-appointment-modal" id="doctorAppointmentForm">
+      <div class="modal-header">
+        <div>
+          <h2 id="doctorAppointmentModalTitle">Новая запись</h2>
+          <p>Выберите пациента, услугу, дату и время.</p>
+        </div>
+        <button class="modal-close" id="closeDoctorAppointmentBtn" type="button" aria-label="Закрыть">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <div class="booking-grid">
+        <label>
+          Пациент
+          <select id="doctorAppointmentPatient" required></select>
+        </label>
+        <label>
+          Услуга
+          <select id="doctorAppointmentService" required></select>
+        </label>
+        <label>
+          Дата
+          <input id="doctorAppointmentDate" type="date" required>
+        </label>
+        <label>
+          Время
+          <input id="doctorAppointmentTime" type="hidden" required>
+          <div id="doctorAppointmentSlots" class="slot-grid" role="group" aria-label="Свободное время">
+            <span class="slot-empty">Сначала выберите дату и услугу</span>
+          </div>
+        </label>
+      </div>
+
+      <label>
+        Комментарий
+        <textarea id="doctorAppointmentComment" rows="4"></textarea>
+      </label>
+
+      <label class="doctor-edit-only" id="doctorAppointmentStatusField">
+        Статус
+        <select id="doctorAppointmentStatus">
+          <option value="active">Активна</option>
+          <option value="completed">Завершена</option>
+          <option value="cancelled">Отменена</option>
+        </select>
+      </label>
+
+      <div class="form-message" id="doctorAppointmentMessage"></div>
+
+      <div class="modal-actions">
+        <button class="btn btn-secondary doctor-edit-only" id="doctorCancelAppointmentBtn" type="button">
+          <i data-lucide="x-circle"></i>
+          Отменить
+        </button>
+        <button class="btn btn-secondary doctor-edit-only" id="doctorCompleteAppointmentBtn" type="button">
+          <i data-lucide="check-circle"></i>
+          Завершить
+        </button>
+        <button class="btn btn-primary" id="doctorAppointmentSubmitBtn" type="submit" disabled>
+          <i data-lucide="save"></i>
+          Сохранить
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="toast" id="doctorToast" role="status" aria-live="polite"></div>
+
+  <script src="/js/authGuard.js"></script>
+<script src="/js/app-settings.js"></script>
+<script src="/js/theme.js"></script>
+<script src="/js/app-layout.js"></script>
+<script src="/js/ui-helpers.js"></script>
+<script src="/js/data-tools.js"></script>
+<script src="/js/medical-card-widget.js"></script>
+<script src="/js/doctor-schedule.js"></script>
+</body>
+</html>

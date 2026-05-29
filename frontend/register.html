@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Register - WHITE-ONE</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+  <link rel="stylesheet" href="/css/app-theme.css">
+  <link rel="stylesheet" href="/css/register.css">
+  </head>
+
+<body class="auth-page auth-register">
+
+<div class="container">
+
+  <div class="left">
+
+    <div class="brand-lockup">
+      <div class="brand-mark">W1</div>
+      <div>
+        <h1>WHITE-ONE</h1>
+        <p class="subtitle">MedSecure workspace</p>
+      </div>
+    </div>
+
+    <div class="glass-card">
+      <p class="auth-kicker">Регистрация / Create account</p>
+      <h2>Новый доступ</h2>
+      <p class="auth-copy">Bilingual onboarding for clinic teams</p>
+
+      <form id="registerForm" novalidate>
+
+        <div class="input-row">
+          <div class="input-group">
+            <input type="text" name="first_name" placeholder=" " autocomplete="given-name" required>
+            <label>Имя / First name</label>
+          </div>
+
+          <div class="input-group">
+            <input type="text" name="last_name" placeholder=" " autocomplete="family-name" required>
+            <label>Фамилия / Last name</label>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <input type="date" name="date_of_birth" placeholder=" " required>
+          <label>Дата рождения / Date of birth</label>
+        </div>
+
+        <div class="input-group">
+          <input type="email" name="email" placeholder=" " required>
+          <label>Почта / Email</label>
+        </div>
+
+        <div class="input-group">
+          <input type="password" name="password" placeholder=" " required>
+          <label>Пароль / Password</label>
+        </div>
+
+        <label class="consent-row">
+          <input type="checkbox" name="consent_to_personal_data" required>
+          <span>Я соглашаюсь на обработку персональных данных</span>
+        </label>
+
+        <button type="submit" class="btn btn-primary" disabled>
+          Создать / Create account
+        </button>
+
+      </form>
+
+      <p class="login-link">
+        Уже есть аккаунт? / Already registered?
+        <a href="/login.html">Войти / Sign in</a>
+      </p>
+
+    </div>
+
+  </div>
+
+  <div class="right">
+
+    <div class="info-card">
+      <span>Liquid Glass UI</span>
+      <h2>WHITE-ONE</h2>
+      <p>Медицинская система / Medical operations system</p>
+    </div>
+
+  </div>
+
+</div>
+
+<script src="/js/theme.js"></script>
+<script src="/js/ui-helpers.js"></script>
+<script src="/js/register.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Кабинет врача</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/ui.css">
+  <link rel="stylesheet" href="/css/doctor-dashboard.css">
+  <script src="/js/vendor-fallbacks.js"></script>
+</head>
+<body class="doctor-page doctor-dashboard-page" data-required-role="doctor" data-sidebar-role="doctor">
+  <div class="layout">
+    <aside class="sidebar"></aside>
+
+    <main class="main doctor-main page active" id="pageContent">
+      <header class="topbar doctor-topbar">
+        <div class="top-right">
+          <div class="user">
+            <div class="doctor-avatar" id="doctorInitials">Д</div>
+            <div>
+              <b id="userName">Врач</b>
+              <span id="userEmail"></span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="page-header doctor-hero">
+        <div>
+          <h1 id="doctorGreeting">Кабинет врача</h1>
+          <p>Ваше расписание, ближайшие приёмы и быстрый доступ к пациентам.</p>
+        </div>
+        <div class="doctor-actions">
+          <a class="btn btn-primary" href="/doctor-schedule.html">
+            <i data-lucide="calendar-days"></i>
+            Мои записи
+          </a>
+          <a class="btn btn-secondary" href="/doctor-patients.html">
+            <i data-lucide="users"></i>
+            Мои пациенты
+          </a>
+          <a class="btn btn-secondary" href="/doctor-profile.html">
+            <i data-lucide="user"></i>
+            Профиль
+          </a>
+        </div>
+      </section>
+
+      <section class="doctor-metrics" aria-label="Показатели врача">
+        <article class="card metric-card">
+          <span>Записи на сегодня</span>
+          <strong id="todayAppointmentsCount">0</strong>
+        </article>
+        <article class="card metric-card">
+          <span>Ближайшая запись</span>
+          <strong id="nearestAppointmentTime">—</strong>
+          <small id="nearestAppointmentPatient">Пациент не назначен</small>
+        </article>
+        <article class="card metric-card">
+          <span>Мои пациенты</span>
+          <strong id="patientsCount">0</strong>
+        </article>
+      </section>
+
+      <section class="doctor-grid">
+        <article class="card doctor-panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Сегодня</h2>
+              <p>Только ваши записи из базы данных</p>
+            </div>
+            <a class="btn btn-secondary" href="/doctor-schedule.html">
+              <i data-lucide="arrow-up-right"></i>
+              Открыть
+            </a>
+          </div>
+          <div class="appointment-list" id="todayAppointmentsList"></div>
+        </article>
+
+        <article class="card doctor-panel quick-panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Быстрые действия</h2>
+              <p>Переходы между страницами врача</p>
+            </div>
+          </div>
+          <div class="quick-actions">
+            <a class="card interactive quick-action" href="/doctor-schedule.html">
+              <i data-lucide="calendar-days"></i>
+              <span>Расписание</span>
+            </a>
+            <a class="card interactive quick-action" href="/doctor-patients.html">
+              <i data-lucide="users"></i>
+              <span>Пациенты</span>
+            </a>
+            <a class="card interactive quick-action" href="/doctor-profile.html">
+              <i data-lucide="user"></i>
+              <span>Профиль</span>
+            </a>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="doctorToast" role="status" aria-live="polite"></div>
+
+  <script src="/js/authGuard.js"></script>
+<script src="/js/app-settings.js"></script>
+<script src="/js/theme.js"></script>
+<script src="/js/app-layout.js"></script>
+<script src="/js/ui-helpers.js"></script>
+<script src="/js/doctor-dashboard.js"></script>
+</body>
+</html>

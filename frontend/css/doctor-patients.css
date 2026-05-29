@@ -1,0 +1,43 @@
+.patients-panel {
+  overflow: hidden;
+}
+
+.patients-header,
+.patient-row {
+  display: grid;
+  grid-template-columns: minmax(180px, 1.35fr) minmax(180px, 1.25fr) 110px 145px 112px;
+  align-items: center;
+  gap: 12px;
+}
+
+.patients-header {
+  min-height: 42px;
+  padding: 0 14px 10px;
+}
+
+.patient-row {
+  min-height: 66px;
+  padding: 12px 14px;
+}
+
+.patient-value {
+  color: #111827;
+  font-size: 14px;
+  font-weight: 760;
+}
+
+.patient-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+@media (max-width: 900px) {
+  .patients-header {
+    display: none;
+  }
+
+  .patient-row {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+}

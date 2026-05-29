@@ -1,0 +1,91 @@
+.appointments-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-bottom: 18px;
+}
+
+.appointments-toolbar select,
+.appointments-toolbar input[type="date"],
+.appointments-toolbar input[type="search"] {
+  min-height: 42px;
+  padding: 0 14px;
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.72);
+  color: #0f172a;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.appointments-toolbar .search {
+  margin: 0;
+}
+
+.appointments-toolbar [data-date-custom] {
+  display: inline-flex;
+  gap: 8px;
+}
+
+.appointments-layout {
+  display: grid;
+  gap: 18px;
+}
+
+.appointment-row {
+  grid-template-columns: 112px 84px 1fr 1.2fr 118px;
+}
+
+.appointment-date {
+  display: grid;
+  gap: 3px;
+}
+
+.appointment-date strong {
+  font-size: 16px;
+}
+
+.appointment-time {
+  color: #0f172a;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.booking-form {
+  display: grid;
+  gap: 14px;
+}
+
+.booking-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.booking-message {
+  min-height: 20px;
+  color: #b91c1c;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.booking-field-note {
+  min-height: 18px;
+  margin-top: 6px;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.appointment-details h3 {
+  margin: 0 0 12px;
+  color: #0f172a;
+}
+
+@media (max-width: 900px) {
+  .appointment-row,
+  .booking-grid {
+    grid-template-columns: 1fr;
+  }
+}

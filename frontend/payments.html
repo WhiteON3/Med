@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Платежи</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+  <link rel="stylesheet" href="/css/ui.css">
+  <link rel="stylesheet" href="/css/payments.css">
+  <script src="/js/vendor-fallbacks.js"></script>
+</head>
+
+<body class="payments-page" data-required-role="admin" data-sidebar-role="admin">
+<div class="layout">
+  <aside class="sidebar"></aside>
+
+  <main class="main page active" id="pageContent">
+    <header class="topbar">
+      <div class="top-right">
+        <div class="user">
+          <img src="/avatar.svg" alt="">
+          <div>
+            <b id="userName">Администратор</b>
+            <span id="userEmail"></span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="page-header">
+      <div>
+        <h1>Платежи</h1>
+        <p>Оплаты пациентов, задолженности и выручка</p>
+      </div>
+    </section>
+
+    <section class="payment-metrics">
+      <div class="card metric-card">
+        <div class="metric-icon green"><i data-lucide="banknote"></i></div>
+        <div><span>Оплачено</span><b id="paidTotal">0 ₽</b></div>
+      </div>
+      <div class="card metric-card">
+        <div class="metric-icon orange"><i data-lucide="clock"></i></div>
+        <div><span>Ожидает</span><b id="pendingTotal">0 ₽</b></div>
+      </div>
+      <div class="card metric-card">
+        <div class="metric-icon blue"><i data-lucide="receipt"></i></div>
+        <div><span>Платежей</span><b id="paymentsCount">0</b></div>
+      </div>
+      <div class="card metric-card">
+        <div class="metric-icon purple"><i data-lucide="calendar-days"></i></div>
+        <div><span>Сегодня</span><b id="todayTotal">0 ₽</b></div>
+      </div>
+    </section>
+
+    <form class="card payment-form" id="paymentForm">
+      <label>
+        Пациент
+        <select id="patientSelect" required></select>
+      </label>
+
+      <label>
+        Услуга
+        <select id="serviceSelect" required></select>
+      </label>
+
+      <label>
+        Сумма
+        <input id="amountInput" type="text" readonly placeholder="Рассчитывается по услуге">
+      </label>
+
+      <label>
+        Способ
+        <select id="methodSelect">
+          <option value="cash">Наличные</option>
+          <option value="card">Карта</option>
+          <option value="online">Онлайн</option>
+          <option value="balance">Баланс</option>
+        </select>
+      </label>
+
+      <label>
+        Статус
+        <select id="paymentStatus">
+          <option value="pending">Ожидает оплаты</option>
+          <option value="paid">Оплачено</option>
+        </select>
+      </label>
+
+      <label>
+        Комментарий
+        <input id="commentInput" type="text" placeholder="Необязательно">
+      </label>
+
+      <button class="btn btn-primary" type="submit">
+        <i data-lucide="plus"></i>
+        Добавить
+      </button>
+    </form>
+
+    <section class="card payment-filters" aria-label="Фильтры платежей">
+      <label class="search payment-search">
+        <i data-lucide="search"></i>
+        <input id="paymentSearch" type="search" placeholder="Пациент, email, услуга или ID записи">
+      </label>
+
+      <label>
+        Статус
+        <select id="statusFilter">
+          <option value="all">Все</option>
+          <option value="pending">Ожидает оплаты</option>
+          <option value="paid">Оплачено</option>
+          <option value="cancelled">Отменено</option>
+          <option value="failed">Ошибка</option>
+          <option value="refunded">Возврат</option>
+        </select>
+      </label>
+
+      <label>
+        Способ
+        <select id="methodFilter">
+          <option value="all">Все</option>
+          <option value="cash">Наличные</option>
+          <option value="card">Карта</option>
+          <option value="online">Онлайн</option>
+          <option value="balance">Баланс</option>
+        </select>
+      </label>
+
+      <label>
+        Период
+        <select id="paymentDatePreset">
+          <option value="all">Все даты</option>
+          <option value="today">Сегодня</option>
+          <option value="week">Неделя</option>
+          <option value="month">Месяц</option>
+          <option value="year">Год</option>
+          <option value="custom">Период</option>
+        </select>
+      </label>
+
+      <label>
+        Пациент
+        <select id="patientFilter"></select>
+      </label>
+
+      <label>
+        Услуга
+        <select id="serviceFilter"></select>
+      </label>
+
+      <label>
+        С даты
+        <input id="dateFromFilter" type="date">
+      </label>
+
+      <label>
+        По дату
+        <input id="dateToFilter" type="date">
+      </label>
+
+      <label>
+        Сумма от
+        <input id="minAmountFilter" type="number" min="0" step="0.01" placeholder="0">
+      </label>
+
+      <label>
+        Сумма до
+        <input id="maxAmountFilter" type="number" min="0" step="0.01" placeholder="0">
+      </label>
+
+      <div class="filter-actions">
+        <button id="applyPaymentFilters" class="btn btn-primary" type="button">
+          <i data-lucide="filter"></i>
+          Применить
+        </button>
+        <button id="resetPaymentFilters" class="btn btn-secondary" type="button">
+          <i data-lucide="rotate-ccw"></i>
+          Сбросить
+        </button>
+      </div>
+
+      <div id="paymentFilterChips" class="filter-chips" aria-live="polite"></div>
+    </section>
+
+    <section class="table payment-table">
+      <div class="table-header">
+        <div><button class="sort-btn" type="button" data-sort="patient">Пациент <span data-sort-icon>↕</span></button></div>
+        <div><button class="sort-btn" type="button" data-sort="service">Услуга <span data-sort-icon>↕</span></button></div>
+        <div><button class="sort-btn" type="button" data-sort="appointment">Запись <span data-sort-icon>↕</span></button></div>
+        <div><button class="sort-btn" type="button" data-sort="amount">Сумма <span data-sort-icon>↕</span></button></div>
+        <div><button class="sort-btn" type="button" data-sort="method">Способ <span data-sort-icon>↕</span></button></div>
+        <div><button class="sort-btn" type="button" data-sort="status">Статус <span data-sort-icon>↕</span></button></div>
+        <div><button class="sort-btn" type="button" data-sort="created">Создан <span data-sort-icon>↕</span></button></div>
+        <div><button class="sort-btn" type="button" data-sort="paid">Оплачен <span data-sort-icon>↕</span></button></div>
+        <div>Действия</div>
+      </div>
+
+      <div id="paymentsList" class="table-body"></div>
+
+      <div id="emptyState" class="empty-state is-hidden">
+        <i data-lucide="receipt"></i>
+        <h3>Нет платежей</h3>
+        <p>Здесь появится информация после добавления.</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="paymentDrawerBackdrop" class="modal-backdrop payment-drawer-backdrop" hidden>
+  <aside class="card payment-drawer" role="dialog" aria-modal="true" aria-labelledby="drawerPaymentTitle">
+    <header class="modal-header">
+      <div>
+        <h2 id="drawerPaymentTitle">Платёж</h2>
+        <p id="drawerPaymentSubtitle">Детали и история статусов</p>
+      </div>
+      <button class="modal-close" id="closePaymentDrawer" type="button" aria-label="Закрыть">
+        <i data-lucide="x"></i>
+      </button>
+    </header>
+
+    <div id="paymentDrawerContent" class="payment-drawer-content"></div>
+
+    <footer class="payment-drawer-actions">
+      <label>
+        Статус
+        <select id="drawerStatusSelect">
+          <option value="pending">Ожидает оплаты</option>
+          <option value="paid">Оплачено</option>
+          <option value="cancelled">Отменено</option>
+          <option value="failed">Ошибка</option>
+          <option value="refunded">Возврат</option>
+        </select>
+      </label>
+      <label>
+        Способ
+        <select id="drawerMethodSelect">
+          <option value="cash">Наличные</option>
+          <option value="card">Карта</option>
+          <option value="online">Онлайн</option>
+          <option value="balance">Баланс</option>
+        </select>
+      </label>
+      <label>
+        Комментарий
+        <input id="drawerCommentInput" type="text" placeholder="Комментарий к изменению">
+      </label>
+      <button class="btn btn-primary" id="savePaymentStatus" type="button">
+        <i data-lucide="save"></i>
+        Сохранить
+      </button>
+    </footer>
+  </aside>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="/js/authGuard.js"></script>
+<script src="/js/app-settings.js"></script>
+<script src="/js/theme.js"></script>
+<script src="/js/app-layout.js"></script>
+<script src="/js/ui-helpers.js"></script>
+<script src="/js/data-tools.js"></script>
+<script src="/js/payments.js"></script>
+</body>
+</html>

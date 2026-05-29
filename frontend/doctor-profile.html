@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Профиль врача</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/ui.css">
+  <link rel="stylesheet" href="/css/doctor-profile.css">
+  <script src="/js/vendor-fallbacks.js"></script>
+</head>
+<body class="doctor-page doctor-profile-page" data-required-role="doctor" data-sidebar-role="doctor">
+  <div class="layout">
+    <aside class="sidebar"></aside>
+
+    <main class="main doctor-main page active" id="pageContent">
+      <header class="topbar doctor-topbar">
+        <div class="top-right">
+          <div class="user">
+            <div class="doctor-avatar" id="doctorInitials">Д</div>
+            <div>
+              <b id="userName">Врач</b>
+              <span id="userEmail"></span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="page-header doctor-hero">
+        <div>
+          <h1>Профиль врача</h1>
+          <p>Личные данные, специализация, опыт и рабочий статус.</p>
+        </div>
+        <div class="doctor-actions">
+          <a class="btn btn-secondary" href="/doctor-schedule.html">
+            <i data-lucide="calendar-days"></i>
+            Моё расписание
+          </a>
+          <a class="btn btn-secondary" href="/doctor-patients.html">
+            <i data-lucide="users"></i>
+            Мои пациенты
+          </a>
+        </div>
+      </section>
+
+      <section class="doctor-profile-grid">
+        <article class="card doctor-panel profile-card">
+          <div class="profile-top">
+            <div class="profile-avatar" id="profileInitials">Д</div>
+            <div>
+              <h2 id="profileName">—</h2>
+              <p id="profileEmail">—</p>
+            </div>
+          </div>
+
+          <dl class="profile-details">
+            <div>
+              <dt>Имя</dt>
+              <dd id="profileFirstName">—</dd>
+            </div>
+            <div>
+              <dt>Фамилия</dt>
+              <dd id="profileLastName">—</dd>
+            </div>
+            <div>
+              <dt>Дата рождения</dt>
+              <dd id="profileDateOfBirth">—</dd>
+            </div>
+            <div>
+              <dt>Роль</dt>
+              <dd id="profileRole">—</dd>
+            </div>
+            <div>
+              <dt>Специализация</dt>
+              <dd id="profileSpecialization">—</dd>
+            </div>
+            <div>
+              <dt>Опыт</dt>
+              <dd id="profileExperience">—</dd>
+            </div>
+            <div>
+              <dt>Доступность</dt>
+              <dd><span class="status-badge" id="profileStatus">—</span></dd>
+            </div>
+            <div>
+              <dt>До даты</dt>
+              <dd id="profileInactiveUntil">—</dd>
+            </div>
+          </dl>
+
+          <button class="btn btn-primary" id="editProfileBtn" type="button">
+            <i data-lucide="pencil"></i>
+            Редактировать профиль
+          </button>
+        </article>
+
+        <article class="card doctor-panel profile-edit-card" id="profileEditCard" hidden>
+          <div class="panel-heading">
+            <div>
+              <h2>Редактирование</h2>
+              <p>Имя и фамилия недоступны для самостоятельного изменения.</p>
+            </div>
+          </div>
+
+          <form class="doctor-form" id="doctorProfileForm">
+            <label>
+              ФИО
+              <input id="doctorName" name="name" autocomplete="name" readonly>
+            </label>
+            <label>
+              Email
+              <input id="doctorEmail" name="email" autocomplete="email" disabled>
+            </label>
+            <label>
+              Специализация
+              <input id="doctorSpecialization" name="specialization">
+            </label>
+            <label>
+              Опыт, лет
+              <input id="doctorExperience" name="experience" type="number" min="0">
+            </label>
+            <label>
+              Доступность
+              <select id="doctorProfileStatus" name="status">
+                <option value="active">Работает</option>
+                <option value="inactive">Не работает</option>
+                <option value="vacation">В отпуске</option>
+                <option value="sick_leave">Больничный</option>
+              </select>
+            </label>
+            <label>
+              Недоступен до
+              <input id="doctorInactiveUntil" name="inactive_until" type="date">
+            </label>
+            <label>
+              Причина
+              <textarea id="doctorInactiveReason" name="inactive_reason" rows="3"></textarea>
+            </label>
+
+            <div class="form-actions">
+              <button class="btn btn-secondary" id="cancelProfileEdit" type="button">Отмена</button>
+              <button class="btn btn-primary" type="submit">
+                <i data-lucide="save"></i>
+                Сохранить
+              </button>
+            </div>
+          </form>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="doctorToast" role="status" aria-live="polite"></div>
+
+  <script src="/js/authGuard.js"></script>
+<script src="/js/app-settings.js"></script>
+<script src="/js/theme.js"></script>
+<script src="/js/app-layout.js"></script>
+<script src="/js/ui-helpers.js"></script>
+<script src="/js/doctor-profile.js"></script>
+</body>
+</html>

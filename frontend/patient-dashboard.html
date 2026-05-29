@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Кабинет пациента</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/ui.css">
+  <link rel="stylesheet" href="/css/patient-dashboard.css">
+  <script src="/js/vendor-fallbacks.js"></script>
+</head>
+<body data-required-role="patient" data-sidebar-role="patient">
+<div class="layout">
+  <aside class="sidebar"></aside>
+
+  <main class="content">
+    <header class="page-top">
+      <div class="page-title">
+        <h1>Главная</h1>
+        <p>Ваши ближайшие записи, платежи и быстрые действия собраны в одном спокойном кабинете.</p>
+      </div>
+      <div class="user-pill">
+        <span class="user-avatar" id="userInitials">П</span>
+        <div>
+          <b id="userName">Пациент</b>
+          <span id="userEmail"></span>
+        </div>
+      </div>
+    </header>
+
+    <div id="dashboardLoading" class="loading">Загрузка...</div>
+    <div id="dashboardError" class="error-state" hidden></div>
+
+    <div id="dashboardContent" hidden>
+      <section class="dashboard-hero">
+        <div class="card welcome-card">
+          <h2>Здравствуйте, <span id="greetingName">пациент</span></h2>
+          <p>Проверьте ближайший приём, оплату услуг и быстро перейдите к записи на новую консультацию.</p>
+          <div class="welcome-actions">
+            <button class="btn btn-primary" id="bookAppointmentBtn" type="button">
+              <i data-lucide="calendar-plus"></i>
+              Записаться на приём
+            </button>
+            <a class="btn btn-secondary" href="/patient-profile.html">
+              <i data-lucide="user"></i>
+              Профиль
+            </a>
+          </div>
+        </div>
+
+        <div class="card next-card">
+          <div>
+            <h2>Ближайшая запись</h2>
+          </div>
+          <div id="nearestAppointment" class="nearest-appointment"></div>
+        </div>
+      </section>
+
+      <section class="stats-grid">
+        <div class="card stat-card">
+          <span>Всего посещений</span>
+          <strong id="visitsStat">0</strong>
+        </div>
+        <div class="card stat-card">
+          <span>Активных записей</span>
+          <strong id="activeAppointmentsStat">0</strong>
+        </div>
+        <div class="card stat-card">
+          <span>Неоплаченных платежей</span>
+          <strong id="unpaidPaymentsStat">0</strong>
+        </div>
+      </section>
+
+      <section class="card section-card">
+        <div class="section-title">
+          <div>
+            <h2>Быстрые действия</h2>
+            <p>Частые переходы пациента</p>
+          </div>
+        </div>
+        <div class="quick-actions-grid">
+          <button class="card interactive quick-action" type="button" data-href="/patient-appointments.html">
+            <i data-lucide="calendar-plus"></i>
+            <b>Записаться на приём</b>
+            <span>Выбрать услугу, врача, дату и время.</span>
+          </button>
+          <button class="card interactive quick-action" type="button" data-href="/patient-appointments.html">
+            <i data-lucide="calendar"></i>
+            <b>Мои записи</b>
+            <span>Посмотреть будущие и прошедшие приёмы.</span>
+          </button>
+          <button class="card interactive quick-action" type="button" data-href="/patient-payments.html">
+            <i data-lucide="credit-card"></i>
+            <b>Платежи</b>
+            <span>Проверить оплаты и ожидающие счета.</span>
+          </button>
+          <button class="card interactive quick-action" type="button" data-href="/patient-profile.html">
+            <i data-lucide="user"></i>
+            <b>Профиль</b>
+            <span>Открыть контактные и медицинские данные.</span>
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="/js/authGuard.js"></script>
+<script src="/js/app-settings.js"></script>
+<script src="/js/theme.js"></script>
+<script src="/js/app-layout.js"></script>
+<script src="/js/ui-helpers.js"></script>
+<script src="/js/patient-dashboard.js"></script>
+</body>
+</html>
